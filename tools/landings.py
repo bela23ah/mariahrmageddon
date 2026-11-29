@@ -117,7 +117,7 @@ page('en.html',"Mariahrmageddon, Whamageddon, Feliznavidageddon: don't get Carey
 
 # ---------- AUTOMATA ALOLDAL-ÉPÍTŐ: a filmek az app adataiból (FILMS), így az újraépítés mindig szinkronban van ----------
 import re
-APP='/home/claude/karacsonyi_tulelokozpont_v27.html'
+APP='/home/claude/karacsonyi_tulelokozpont_v28.html'
 FILMS=json.loads(re.search(r'const FILMS=(\[.*?\]);\nlet filmTab',open(APP).read(),re.S).group(1))
 def tbl(fs,en):
     rows=''.join("<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"%(html.escape(f[0]),'' if en or not f[2] or f[2]==f[0] else ' ('+html.escape(f[2])+')',f[1],html.escape(f[5] if en else f[4])) for f in fs)
@@ -141,10 +141,16 @@ page('christmas-movies.html','Christmas movies without Mariah, Wham! or Feliz Na
 <h2>Suicide list: the original is heard</h2>{tbl(orig,True)}
 <h2>Not enough data</h2>{tbl(unk,True)}
 <p><a class="cta" href="index.html?lang=en">Open the app (English)</a></p>''',lang='en',alt=('hu','filmek.html'))
-GL='''<h1>Szlengszótár</h1><p class="lead">Ezeket a kifejezéseket nem fordítjuk, így él a nemzetközi játékban.</p>
-<dl><dt><b>Wham'd</b></dt><dd>Elkapott a Last Christmas.</dd><dt><b>Carey'd Away</b></dt><dd>Elkapott Mariah.</dd><dt><b>Feliminated</b></dt><dd>Elkapott a Feliz Navidad (Feliz + eliminated). Tréfás változatai: <b>Navidamned</b> (Navidad + damned), <b>Felici-NO!</b></dd><dt><b>Whamhalla</b></dt><dd>A kiesettek mennyországa. A barátaidat tilos direkt oda küldeni.</dd><dt><b>un-Whamly</b></dt><dd>A játék szellemével ellentétes, szemét viselkedés.</dd></dl>
-<p>Közösség: <a href="https://www.reddit.com/r/Mariahrmageddon/" rel="noopener">r/Mariahrmageddon</a> · <a href="https://www.facebook.com/mariahrmageddon">Facebook-oldal</a>.</p>'''
-page('szlengszotar.html',"Szlengszótár: Wham'd, Carey'd Away, Feliminated","A Mariahrmageddon, Whamageddon és Feliznavidageddon nemzetközi szlengje: Wham'd, Carey'd Away, Feliminated, Whamhalla, un-Whamly.",'l-history.png',GL+CTA,faq=[("Mit jelent a Feliminated?","Elkapott a Feliz Navidad: Feliz + eliminated."),("Mit jelent a Carey'd Away?","Elkapott Mariah Carey dala."),("Mit jelent a Wham'd?","Elkapott a Last Christmas.")])
+GJ=json.load(open(os.environ.get('GLOSSARY',os.path.join(os.path.dirname(os.path.abspath(__file__)),'glossary.json'))))
+XTR=[('Bublevion','Michael Bublé bármelyik karácsonyi száma kiesést jelent.','Any Christmas song by Michael Bublé knocks you out.'),('Rockinaroundageddon','Brenda Lee: Rockin\' Around the Christmas Tree (1958), csak az eredeti felvétel.','Brenda Lee: Rockin\' Around the Christmas Tree (1958), original recording only.'),('Jinglehellgeddon','Bobby Helms: Jingle Bell Rock (1957), csak az eredeti felvétel.','Bobby Helms: Jingle Bell Rock (1957), original recording only.')]
+def gdl(a,i): return ''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(html.escape(t[0]),html.escape(t[i])) for t in a)
+UNI_HU='<h2>Geddon-univerzum</h2><p>A fővonal a <b>Mariahrmageddon</b> (hagyományos és Die Hard mód), mellette a <b>Whamageddon</b> (Wham!: Last Christmas, 1984) és a <b>Feliznavidageddon</b> (José Feliciano: Feliz Navidad, 1970). Ezen felül választható <b>Xtra frontok</b> vannak, külön ranglistával; település- és csapatverseny egyelőre csak a hagyományos Mariahrmageddonban és a Die Hardban van.</p><dl>'+''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(n,h) for n,h,e in XTR)+'</dl>'
+UNI_EN='<h2>Geddon universe</h2><p>The main line is <b>Mariahrmageddon</b> (traditional and Die Hard modes), next to <b>Whamageddon</b> (Wham!: Last Christmas, 1984) and <b>Feliznavidageddon</b> (José Feliciano: Feliz Navidad, 1970). On top of that there are optional <b>Xtra fronts</b> with their own leaderboards; town and team contests exist only for traditional Mariahrmageddon and Die Hard for now.</p><dl>'+''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(n,e) for n,h,e in XTR)+'</dl>'
+SRC='<p class="src">Forrás / source: <a href="%s" rel="noopener">r/Whamageddon: Collecting terms and phrases (u/Double-Agent77, 2024)</a> · <a href="https://www.reddit.com/r/Mariahrmageddon/" rel="noopener">r/Mariahrmageddon</a></p>'%GJ['src']
+GL='<h1>Szlengszótár és geddon-univerzum</h1><p class="lead">Ezeket a kifejezéseket nem fordítjuk, így élnek a nemzetközi játékban.</p>'+UNI_HU+'<h2>Alapfogalmak</h2><dl>'+gdl(GJ['ours'],1)+'</dl><h2>Terms and phrases (a Whamageddon-közösség gyűjtése, magyarul)</h2><dl>'+gdl(GJ['reddit'],1)+'</dl>'+SRC
+GE='<h1>Slang dictionary and geddon universe</h1><p class="lead">Terms and phrases from the Mariahrmageddon, Whamageddon and Feliznavidageddon community.</p>'+UNI_EN+'<h2>Basics</h2><dl>'+gdl(GJ['ours'],2)+'</dl><h2>Terms and phrases (Whamageddon community)</h2><dl>'+gdl(GJ['reddit'],2)+'</dl>'+SRC+'<p><a class="cta" href="index.html?lang=en">Open the app</a></p>'
+page('szlengszotar.html',"Szlengszótár és geddon-univerzum: Wham'd, Carey'd Away, Feliminated, Bublevion","A Mariahrmageddon, Whamageddon és Feliznavidageddon szlengje és univerzuma: Wham'd, Carey'd Away, Feliminated, Whamhalla, Bublevion, Rockinaroundageddon.",'l-history.png',GL+CTA,alt=('en','glossary.html'),faq=[("Mit jelent a Feliminated?","Elkapott a Feliz Navidad: Feliz + eliminated."),("Mit jelent a Carey'd Away?","Elkapott Mariah Carey dala."),("Mit jelent a Wham'd?","Elkapott a Last Christmas."),("Mi az Xtra front?","Választható, külön ranglistás kiegészítő kihívás, például Bublevion, Rockinaroundageddon vagy Jinglehellgeddon.")])
+page('glossary.html',"Slang dictionary and geddon universe: Wham'd, Carey'd Away, Feliminated, Bublevion","Terms and phrases of Mariahrmageddon, Whamageddon and Feliznavidageddon: Wham'd, Carey'd Away, Feliminated, Whamhalla, Bublevion, Rockinaroundageddon.",'l-en.png',GE,lang='en',alt=('hu','szlengszotar.html'))
 
 
 # ---------- FUNKCIÓ-ALOLDALAK (adatvezérelt): minden funkciónak saját, indexelhető oldala + hub ----------
