@@ -117,7 +117,7 @@ page('en.html',"Mariahrmageddon, Whamageddon, Feliznavidageddon: don't get Carey
 
 # ---------- AUTOMATA ALOLDAL-ÉPÍTŐ: a filmek az app adataiból (FILMS), így az újraépítés mindig szinkronban van ----------
 import re
-APP='/home/claude/karacsonyi_tulelokozpont_v31.html'
+APP='/home/claude/karacsonyi_tulelokozpont_v33.html'
 FILMS=json.loads(re.search(r'const FILMS=(\[.*?\]);\nlet filmTab',open(APP).read(),re.S).group(1))
 def tbl(fs,en):
     rows=''.join("<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"%(html.escape(f[0]),'' if en or not f[2] or f[2]==f[0] else ' ('+html.escape(f[2])+')',f[1],html.escape(f[5] if en else f[4])) for f in fs)
