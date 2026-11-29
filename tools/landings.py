@@ -117,7 +117,7 @@ page('en.html',"Mariahrmageddon, Whamageddon, Feliznavidageddon: don't get Carey
 
 # ---------- AUTOMATA ALOLDAL-ÉPÍTŐ: a filmek az app adataiból (FILMS), így az újraépítés mindig szinkronban van ----------
 import re
-APP='/home/claude/karacsonyi_tulelokozpont_v29.html'
+APP='/home/claude/karacsonyi_tulelokozpont_v30.html'
 FILMS=json.loads(re.search(r'const FILMS=(\[.*?\]);\nlet filmTab',open(APP).read(),re.S).group(1))
 def tbl(fs,en):
     rows=''.join("<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"%(html.escape(f[0]),'' if en or not f[2] or f[2]==f[0] else ' ('+html.escape(f[2])+')',f[1],html.escape(f[5] if en else f[4])) for f in fs)
@@ -142,7 +142,7 @@ page('christmas-movies.html','Christmas movies without Mariah, Wham! or Feliz Na
 <h2>Not enough data</h2>{tbl(unk,True)}
 <p><a class="cta" href="index.html?lang=en">Open the app (English)</a></p>''',lang='en',alt=('hu','filmek.html'))
 GJ=json.load(open(os.environ.get('GLOSSARY',os.path.join(os.path.dirname(os.path.abspath(__file__)),'glossary.json'))))
-XTR=[('Bublevion','Michael Bublé bármelyik karácsonyi száma kiesést jelent.','Any Christmas song by Michael Bublé knocks you out.'),('Rockinaroundageddon','Brenda Lee: Rockin\' Around the Christmas Tree (1958), csak az eredeti felvétel.','Brenda Lee: Rockin\' Around the Christmas Tree (1958), original recording only.'),('Jingle Hell','Bobby Helms: Jingle Bell Rock (1957), csak az eredeti felvétel.','Bobby Helms: Jingle Bell Rock (1957), original recording only.')]
+XTR=[('Bublevion','Michael Bublé bármelyik karácsonyi száma kiesést jelent.','Any Christmas song by Michael Bublé knocks you out.'),('Rockinaroundageddon','Brenda Lee: Rockin\' Around the Christmas Tree (1958), csak az eredeti felvétel.','Brenda Lee: Rockin\' Around the Christmas Tree (1958), original recording only.'),('Jingle Hell','Bobby Helms: Jingle Bell Rock (1957), csak az eredeti felvétel.','Bobby Helms: Jingle Bell Rock (1957), original recording only.'),('Csondorkataklizma','Csondor Kata: Add tovább, csak az eredeti felvétel. (Magyar front.)','Kata Csondor: “Add tovább”, original recording only. (Hungarian front.)')]
 def gdl(a,i): return ''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(html.escape(t[0]),html.escape(t[i])) for t in a)
 UNI_HU='<h2>Geddon-univerzum</h2><p>A fővonal a <b>Mariahrmageddon</b> (hagyományos és Die Hard mód), mellette a <b>Whamageddon</b> (Wham!: Last Christmas, 1984) és a <b>Feliznavidageddon</b> (José Feliciano: Feliz Navidad, 1970). Ezen felül választható <b>Xtra frontok</b> vannak, külön ranglistával; település- és csapatverseny egyelőre csak a hagyományos Mariahrmageddonban és a Die Hardban van.</p><dl>'+''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(n,h) for n,h,e in XTR)+'</dl>'
 UNI_EN='<h2>Geddon universe</h2><p>The main line is <b>Mariahrmageddon</b> (traditional and Die Hard modes), next to <b>Whamageddon</b> (Wham!: Last Christmas, 1984) and <b>Feliznavidageddon</b> (José Feliciano: Feliz Navidad, 1970). On top of that there are optional <b>Xtra fronts</b> with their own leaderboards; town and team contests exist only for traditional Mariahrmageddon and Die Hard for now.</p><dl>'+''.join('<dt><b>%s</b></dt><dd>%s</dd>'%(n,e) for n,h,e in XTR)+'</dl>'
