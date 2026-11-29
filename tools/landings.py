@@ -43,16 +43,16 @@ CTA='<p><a class="cta" href="index.html">Belépek és játszom</a><a class="cta 
 KW='<div class="kw"><span>karácsonyi kihívás</span><span>challenge</span><span>túlélőközpont</span><span>ingyenes program</span><span>ünnepek</span></div><div class="card" style="margin:.6em 0"><b>Kerüld el!</b> A cél nem csak az, hogy ne <i>hallgasd meg</i> a dalt, hanem hogy véletlenül se <i>halld meg</i>. Készülj fel: fülhallgató, némított videók, óvatos bevásárlás.</div>'
 
 # ---------- HU ----------
-page('mariahrmageddon.html','Mariahrmageddon – a Mariah Carey-kihívás szabályai','Ingyenes karácsonyi kihívás: december 24-ig ne hallgasd meg Mariah Carey „All I Want for Christmas Is You” eredeti felvételét. Szabályok, tippek, kiesés-bejelentés.','l-mariah.png',f'''
-<h1>Mariahrmageddon</h1><p class="lead">Karácsonyi challenge egyetlen szabállyal: ne hallgasd meg Mariah Carey „All I Want for Christmas Is You” című dalát december 24-ig.</p>{KW}
+page('mariahrmageddon.html','Mariahrmageddon – a Mariah Carey-kihívás szabályai','Ingyenes karácsonyi kihívás: december 24-ig kerüld el Mariah Carey „All I Want for Christmas Is You” eredeti felvételét. Szabályok, tippek, kiesés-bejelentés.','l-mariah.png',f'''
+<h1>Mariahrmageddon</h1><p class="lead">Karácsonyi challenge egyetlen szabállyal: kerüld el Mariah Carey „All I Want for Christmas Is You” című dalát december 24-ig.</p>{KW}
 <h2>Hogyan működik?</h2><ol><li><b>Regisztrálsz</b> az appban, és kiválasztod a játékmódot.</li><li><b>December 1-jétől</b> kerülöd a dalt, bárhol és bármikor.</li><li><b>Ha felismered</b>, kiestél. Akár egyetlen taktusból is. Az app kiesés-bejelentő gombjával jelented, és megoszthatod.</li><li><b>Karácsonyig bent maradók</b> a túlélők.</li></ol>
 <h2>Mi számít kiesésnek?</h2><p>Csak az eredeti, 1994-es felvétel. A feldolgozás, a remix és a gyerekkórus nem számít, azokat nyugodtan hallgathatod. Az számít, hogy felismerted, nem az, hogy végighallgattad.</p>
 <h2>Össznépi cél</h2><p>Ha a regisztráltak legalább 10%-a karácsonyig bent marad, kollektíve túléltük. Csak a Mariahrmageddon kiesései számítanak, és december 24-ig az új meghívottak megmenthetnek mindenkit.</p>
 <h2>Túlélési tippek</h2><ul><li>Fülhallgató a plázában és a karácsonyi vásáron.</li><li>Kerüld a rádiót és a háttérzenés üzleteket.</li><li>Az appban a biztonságos helyek térképén Mariah-mentes zónákat találsz.</li></ul>
 {CTA}<p class="src">A kihívás ingyenes. A szervező a Kecskeméti Fiatalok Társasága (<a href="{FB}">Káefte</a>). A játék nemzetközi „testvére” a Whamageddon és a Mariahpocalypse néven is ismert változat. <a href="tortenet.html">A története</a>.</p>''',faq=[('Mi az a Mariahrmageddon?','Ingyenes karácsonyi kihívás: december 24-ig nem hallgathatod meg Mariah Carey All I Want for Christmas Is You című dalának eredeti felvételét.'),('Mi számít kiesésnek?','Ha felismered az eredeti felvételt, akár egyetlen taktusból. A feldolgozás és a remix nem számít.'),('Mikor kezdődik és ér véget?','December 1-jén kezdődik, és december 24-én éjfélkor ér véget.')])
 
-page('whamageddon.html','Whamageddon – ne hallgasd meg a Last Christmas-t','A Whamageddon a Wham! „Last Christmas” kerülése karácsonyig. Ingyenes challenge: szabályok, kiesés-bejelentés, túlélési tippek.','l-wham.png',f'''
-<h1>Whamageddon</h1><p class="lead">Wham!: „Last Christmas” (1984). A cél: december 24-ig ne hallgasd meg az eredeti felvételt.</p>{KW}
+page('whamageddon.html','Whamageddon – kerüld el a Last Christmas-t','A Whamageddon a Wham! „Last Christmas” kerülése karácsonyig. Ingyenes challenge: szabályok, kiesés-bejelentés, túlélési tippek.','l-wham.png',f'''
+<h1>Whamageddon</h1><p class="lead">Wham!: „Last Christmas” (1984). A cél: december 24-ig kerüld el az eredeti felvételt.</p>{KW}
 <h2>Szabályok</h2><ul><li>Csak az eredeti Wham!-felvétel számít. A feldolgozások nem.</li><li>Ha felismered, kiestél. Elég egyetlen taktus is.</li><li>Az időszak december 1-jétől december 24-ig tart (éjfélkor ér véget).</li></ul>
 <h2>Honnan jön?</h2><p>A Whamageddon dán barátok ötlete, a CBS News beszámolója szerint a 2000-es évek közepén találták ki, a Facebook-oldala 2016-ban indult el. A játék azóta nemzetközi lett. <a href="tortenet.html">Részletek</a>.</p>
 <h2>A mi változatunk</h2><p>A Karácsonyi Túlélőközpontban a Whamageddon a második front. Hagyományos módban a Mariahrmageddon után, Die Hard módban egyszerre indul a másik két fronttal.</p>
@@ -60,7 +60,7 @@ page('whamageddon.html','Whamageddon – ne hallgasd meg a Last Christmas-t','A 
 {CTA}''',faq=[('Mi az a Whamageddon?','Karácsonyi kihívás: december 24-ig nem szabad meghallgatni a Wham! Last Christmas című dalának eredeti felvételét.'),('A feldolgozás számít?','Nem, csak az eredeti Wham!-felvétel.')])
 
 page('feliznavidageddon.html','Feliznavidageddon – a harmadik karácsonyi front','A Feliznavidageddon a Feliz Navidad kerülése karácsonyig. A kihívást a Kecskeméti Fiatalok Társasága találta ki, ingyenes challenge.','l-feliz.png',f'''
-<h1>Feliznavidageddon</h1><p class="lead">José Feliciano: „Feliz Navidad” (1970). A harmadik front: ne hallgasd meg az eredeti felvételt december 24-ig.</p>{KW}
+<h1>Feliznavidageddon</h1><p class="lead">José Feliciano: „Feliz Navidad” (1970). A harmadik front: kerüld el az eredeti felvételt december 24-ig.</p>{KW}
 <h2>Mi ez?</h2><p>A Feliznavidageddon a Mariahrmageddon és a Whamageddon mellé kitalált harmadik kihívás. Az ötlet a Kecskeméti Fiatalok Társaságától jön.</p>
 <h2>Szabályok</h2><ul><li>Csak az eredeti felvétel számít, a feldolgozás nem.</li><li>Ha felismerted, kiestél, akár egyetlen taktusból.</li><li>Hagyományos módban a Whamageddon után jön, Die Hard módban mindhárom egyszerre.</li></ul>
 {CTA}''',faq=[('Mi az a Feliznavidageddon?','A Feliz Navidad eredeti felvételének kerülése december 24-ig. A kihívást a Kecskeméti Fiatalok Társasága találta ki.')])
@@ -117,7 +117,7 @@ page('en.html',"Mariahrmageddon, Whamageddon, Feliznavidageddon: don't get Carey
 
 # ---------- AUTOMATA ALOLDAL-ÉPÍTŐ: a filmek az app adataiból (FILMS), így az újraépítés mindig szinkronban van ----------
 import re
-APP='/home/claude/karacsonyi_tulelokozpont_v30.html'
+APP='/home/claude/karacsonyi_tulelokozpont_v31.html'
 FILMS=json.loads(re.search(r'const FILMS=(\[.*?\]);\nlet filmTab',open(APP).read(),re.S).group(1))
 def tbl(fs,en):
     rows=''.join("<tr><td>%s%s</td><td>%s</td><td>%s</td></tr>"%(html.escape(f[0]),'' if en or not f[2] or f[2]==f[0] else ' ('+html.escape(f[2])+')',f[1],html.escape(f[5] if en else f[4])) for f in fs)
