@@ -82,7 +82,7 @@ nav button.plus svg{stroke:#fff;width:30px;height:30px;stroke-width:1.8;fill:non
 .modal>div{background:var(--card);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:560px;max-height:92vh;overflow:auto;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:0}}
 .grip{width:42px;height:4px;border-radius:4px;background:var(--line);margin:-6px auto 12px}
-.page{position:fixed;inset:0;z-index:9;background:linear-gradient(180deg,#dcecf8 0,var(--bg) 300px,#f8fbfe 100%);overflow:auto}
+html.pgopen,html.pgopen body{overflow:hidden}.page{position:fixed;inset:0;overscroll-behavior:contain;z-index:9;background:linear-gradient(180deg,#dcecf8 0,var(--bg) 300px,#f8fbfe 100%);overflow:auto}
 .page .ph{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));position:sticky;top:0;background:rgba(238,246,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:2}
 .page .pb{max-width:640px;margin:0 auto;padding:8px 16px calc(40px + env(safe-area-inset-bottom))}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
@@ -198,7 +198,7 @@ button.adm{background:#16324f;border-color:var(--txt);color:#fff}
 html[data-theme=dark] .advent span.p{background:#14301f}html[data-theme=dark] .advent span.c{background:#3a2c10}
 .illus svg{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
 #gc{touch-action:none;user-select:none;-webkit-user-select:none}
-.empty{text-align:center;color:var(--mut);padding:14px}.empty .i{width:48px;height:48px;color:var(--ice);display:block;margin:0 auto 6px}
+.empty{text-align:center;color:var(--mut);padding:14px}.empty .snowdog{width:min(240px,70%);height:auto;display:block;margin:0 auto 6px}.empty .i{width:48px;height:48px;color:var(--ice);display:block;margin:0 auto 6px}
 .pinx .i{width:30px;height:30px;stroke:#d7263d;fill:#fff;stroke-width:2}
 .confetti{position:absolute;left:0;right:0;top:0;height:0;pointer-events:none;overflow:visible}
 .confetti i{position:absolute;top:-10px;width:8px;height:14px;border-radius:2px;animation:cf 3.2s linear infinite}
@@ -284,7 +284,7 @@ header{flex-wrap:wrap}#outbar{flex-basis:100%}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
 .mtile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 8px;text-align:center}.mtile small{display:block;font-weight:800;font-size:.8rem;margin-bottom:8px}.mtile.die small{color:#d7263d}
 .mrow{display:flex;align-items:center;justify-content:center;gap:2px}.mi{width:34px;height:34px;border-radius:50%;background:var(--fc);display:inline-flex;align-items:center;justify-content:center}.mi svg{width:19px;height:19px;color:#fff;stroke:#fff}.mi svg[data-f]{fill:#fff}.ar svg{width:14px;height:14px;color:var(--txt)}
-.xstar{background:linear-gradient(135deg,#d7263d,#b01c2e);color:#fff;border:2px solid #f2c14e;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 10px #d7263d44}.xstar svg{width:18px;height:18px;color:#f2c14e;fill:#f2c14e}.hl{cursor:pointer;transition:transform .15s,box-shadow .15s}.hl:hover,.hl:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px #2c6fa833;outline:none}.stepsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;text-align:center}
+.xstar{background:linear-gradient(135deg,#d7263d,#b01c2e);color:#fff;border:2px solid #f2c14e;display:inline-flex;align-items:center;gap:8px;box-shadow:0 2px 10px #d7263d44}.xstar svg{width:18px;height:18px;color:#f2c14e;fill:#f2c14e}#fcd{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,20,34,.82);backdrop-filter:blur(4px);pointer-events:none}.fcn{font-size:min(55vw,55vh);font-weight:900;line-height:1;animation:fcp 1s ease-out infinite}.fct{color:#fff;font-size:min(5vw,28px);font-weight:700;margin-top:12px;text-align:center;padding:0 16px}@keyframes fcp{0%{transform:scale(1.35);opacity:.2}30%{transform:scale(1);opacity:1}100%{transform:scale(.92);opacity:1}}.yt{border:0;background:var(--soft);color:var(--red);width:24px;height:24px;border-radius:50%;font-size:.7rem;line-height:24px;padding:0;margin-left:4px;cursor:pointer;vertical-align:middle}.yt:hover{background:var(--red);color:#fff}.hl{cursor:pointer;transition:transform .15s,box-shadow .15s}.hl:hover,.hl:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px #2c6fa833;outline:none}.stepsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0;text-align:center}
 .stepsrow>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 2px;border-radius:18px;background:var(--soft)}.stepsrow svg{width:30px;height:30px;color:#2c6fa8}.stepsrow b{font-size:.72rem}
 details.more>summary{font-weight:800;cursor:pointer}
 .hbig{flex:none;width:52px;height:52px;border-radius:50%;background:#d7263d;display:inline-flex;align-items:center;justify-content:center}.hbig svg{width:28px;height:28px;color:#fff}
@@ -527,6 +527,15 @@ twins:'<path d="M10 4v20M2.500 8.500l15 11M2.500 19.500l15-11" stroke="#2c6fa8"/
 bingo:'<rect x="4" y="4" width="24" height="24" rx="3" fill="#cfe6f7"/><path d="M12 4v24M20 4v24M4 12h24M4 20h24"/><circle cx="8" cy="8" r="2" fill="#d7263d" stroke="none"/><circle cx="16" cy="16" r="2" fill="#2a9d6f" stroke="none"/><circle cx="24" cy="24" r="2" fill="#e0932b" stroke="none"/>'
 };
 const mic=(n,sz=34)=>`<svg class="mic" viewBox="0 0 32 32" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MIC[n]||""}</svg>`;
+const SNOWDOG=`<svg class="snowdog" viewBox="0 0 260 150" role="img" aria-label="Hóember és kutya"><ellipse cx="130" cy="140" rx="125" ry="9" fill="#dcecf8"/>
+<g transform="translate(70 0)"><circle cx="40" cy="108" r="30" fill="#fff" stroke="#8fb4d3" stroke-width="2.5"/><circle cx="40" cy="70" r="22" fill="#fff" stroke="#8fb4d3" stroke-width="2.5"/><circle cx="40" cy="40" r="16" fill="#fff" stroke="#8fb4d3" stroke-width="2.5"/>
+<path d="M22 30h36M27 30v-14h26v14z" fill="#16324f" stroke="#16324f" stroke-width="2" stroke-linejoin="round"/><path d="M27 25h26" stroke="#d7263d" stroke-width="3"/>
+<circle cx="34" cy="38" r="2.2" fill="#16324f"/><circle cx="46" cy="38" r="2.2" fill="#16324f"/><path d="M40 43l13 3-13 3z" fill="#e0932b"/><path d="M33 47q7 6 14 0" fill="none" stroke="#16324f" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M26 54q14 9 28 0v7q-14 9-28 0z" fill="#d7263d"/><path d="M50 60l6 16-8-1z" fill="#d7263d"/><circle cx="40" cy="78" r="2.6" fill="#16324f"/><circle cx="40" cy="90" r="2.6" fill="#16324f"/><circle cx="40" cy="102" r="2.6" fill="#16324f"/>
+<path d="M19 74L-2 58M-2 58l-5-7M-2 58l-8 1M61 74l21-14M82 60l5-8M82 60l8 2" fill="none" stroke="#8b5a2b" stroke-width="3" stroke-linecap="round"/></g>
+<g transform="translate(168 0)"><path d="M10 138q18 4 46 0" fill="none" stroke="#f2c14e" stroke-width="6" stroke-linecap="round"/><path d="M22 139q-6 4-2 8" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="44" cy="112" rx="26" ry="13" fill="#c98a4b"/><circle cx="20" cy="104" r="11" fill="#c98a4b"/><path d="M10 98l-6 10 9 2z" fill="#8b5a2b"/><path d="M17 107l-8 3" stroke="#16324f" stroke-width="2.4" stroke-linecap="round"/><circle cx="19" cy="102" r="1.8" fill="#16324f"/><circle cx="8" cy="108" r="2.4" fill="#16324f"/>
+<path d="M70 106q12-8 8-20" fill="none" stroke="#c98a4b" stroke-width="5" stroke-linecap="round"/><path d="M30 122v14M44 124v14M62 122v14" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M58 118l14 6" stroke="#8b5a2b" stroke-width="5" stroke-linecap="round"/><path d="M14 126q2 6 0 12" stroke="#f2c14e" stroke-width="2" fill="none" stroke-dasharray="2 4" stroke-linecap="round"/></g></svg>`;
 const infoS=(html,t)=>`<details class="inf"><summary title="${esc(t||L("Részletek","Details"))}">i</summary><div class="infb">${html}</div></details>`;
 const infoI=(hu,en,t)=>infoS(L(hu,en),t);
 const ELF=`<svg class="elf" viewBox="0 0 170 112" aria-hidden="true"><rect x="96" y="20" width="68" height="46" rx="5" fill="#16324f"/><rect x="101" y="25" width="58" height="36" rx="2" fill="#cfe6f7"/><path d="M118 25l6 10-8 6 9 8-4 12M135 25l-5 14 9 6" stroke="#16324f" stroke-width="1.6" fill="none"/><rect x="125" y="66" width="8" height="12" fill="#16324f"/><rect x="113" y="78" width="32" height="5" rx="2" fill="#16324f"/><path d="M92 14l3 6M100 10l1 7M160 12l-3 7" stroke="#e0932b" stroke-width="2.4" stroke-linecap="round"/><path d="M26 104V74a14 14 0 0128 0v30z" fill="#2a9d6f"/><rect x="26" y="86" width="28" height="4" fill="#d7263d"/><circle cx="40" cy="58" r="12" fill="#f5cfa7"/><path d="M28 56l-8-5 9 1zM52 56l8-5-9 1z" fill="#f5cfa7"/><path d="M28 54L40 18l12 36z" fill="#d7263d"/><circle cx="40" cy="17" r="4" fill="#fff"/><circle cx="36" cy="58" r="1.4" fill="#16324f"/><circle cx="44" cy="58" r="1.4" fill="#16324f"/><path d="M36 64q4 3 8 0" stroke="#16324f" stroke-width="1.4" fill="none"/><path d="M52 76l22-20" stroke="#2a9d6f" stroke-width="6" stroke-linecap="round"/><path d="M74 56l16-30" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><rect x="80" y="12" width="22" height="12" rx="2" transform="rotate(25 91 18)" fill="#6b86a0"/></svg>`;
@@ -620,6 +629,14 @@ const ls = {get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSO
 const LANG=(()=>{ try{ const q=new URLSearchParams(location.search).get("lang"); if(q==="en"||q==="hu"){ ls.set("lang",q); return q } }catch{} const st=ls.get("lang",""); if(st==="en"||st==="hu") return st; return /^hu/i.test(navigator.language||"hu")?"hu":"en"; })();
 const L=(h,e)=>LANG==="en"?e:h;
 setLegalLinks();
+TIPS.push(
+ [L("Közösségi média: lenémítva görgess","Social media: scroll on mute"),L("A story-k, reelek és rövid videók háttérzenéje is számít. Tedd némára az alkalmazást, vagy nézd felirat nélkül, hang nélkül.","Background music in stories, reels and short videos counts too. Mute the app and watch without sound.")],
+ [L("Kerüld a csúcsidőket","Avoid the peak hours"),L("Plázák, karácsonyi vásárok és áruházak hétvégén délután a legveszélyesebbek. Hétköznap reggel sokkal nagyobb az esélyed.","Malls, Christmas markets and department stores are most dangerous on weekend afternoons. Weekday mornings give you much better odds.")],
+ [L("Kérdezz, mielőtt belépsz","Ask before you enter"),L("Kávézóban, étteremben, fodrásznál kérdezd meg, mi szól a háttérben. Ha játsszák a dalod, hagyd ott a helyet, és jelezd a Térképen.","In a café, restaurant or salon, ask what is playing. If your song is on, leave and report the place on the map.")],
+ [L("Filmek előtt nézz utána","Check films first"),L("Sok karácsonyi film használ slágereket. A Filmek oldalon megnézheted, melyikben szól a dalod, és mikor.","Many Christmas films use hit songs. On the Films page you can check which one plays your song, and when.")],
+ [L("Szerezz biztonságos helyet","Recruit a safe place"),L("Kérd meg a törzshelyedet (kávézó, bolt, edzőterem), hogy csatlakozzon a Biztonságos helyekhez, és nyomtasd ki nekik a plakátot.","Ask your regular spot (café, shop, gym) to join the Safe places and print the poster for them.")],
+ [L("Készülj a „családi rádióra”","Prepare for the “family radio”"),L("Beszéld meg előre a rokonokkal, hogy játszol: kérd meg őket, hogy a közös ebédnél ne szóljon a lejátszási lista. Szándékos lejátszásért ők esnek ki a barátok szemében.","Tell your relatives in advance that you are playing and ask them to keep the playlist off at family meals. Playing it on purpose is not fair play.")]
+);
 const LOC=LANG==="en"?"en-GB":"hu-"+"HU", DEC=LANG==="en"?".":",";
 document.documentElement.lang=LANG; document.addEventListener("DOMContentLoaded",()=>{});
 document.querySelectorAll(".lsw [data-lang]").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));
@@ -750,7 +767,7 @@ function checkPendingReply(){
 function outFlow(){
   if(!canReport()){ modal(`<div class="grip"></div><h3>Kiesés bejelentése</h3><p>Bejelentést a játék ideje alatt (dec. 1. – dec. 24.), illetve utólag az év végéig lehet tenni.</p><button class="wide" id="x">Rendben</button>`); $("#x").onclick=closeModal; return; }
   const open=KEYS.filter(k=>joinedOf(k)&&!myElim(k));
-  if(!open.length){ modal(`<div class="grip"></div><h3>Már mindenhonnan kiestél</h3><p>Minden frontról rögzítve van a kiesésed.</p><button class="wide" id="x">Rendben</button>`); $("#x").onclick=closeModal; return; }
+  if(!open.length){ modal(`<div class="grip"></div><h3>Már mindenhonnan kiestél</h3><p>Minden frontról rögzítve van a kiesésed. Az Xtra frontokból való kiesést az Xtra oldalon jelentheted.</p><button class="wide" id="xx" style="margin-bottom:8px">Xtra frontok</button><button class="wide" id="x">Rendben</button>`); $("#x").onclick=closeModal; $("#xx").onclick=()=>{closeModal();openPage("xtra")}; return; }
   if(myPart.mode!=="diehard"||open.length===1) return reportSheet(open[0]);
   modal(`<div class="grip"></div><h3 style="margin:0 0 6px">Melyikből estél ki?</h3><p class="mut" style="margin:0 0 8px">Die Hard módban egyszerre több frontról is kieshettél. Jelöld be az összeset, amiből kiestél.</p>
    ${open.map(k=>`<label class="chk"><input type="checkbox" class="ofr" value="${k}"> <b>${CH[k].name}</b> <span class="mut">(${esc(CH[k].song)})</span></label>`).join("")}
@@ -838,6 +855,7 @@ function go(r){
   route=r; ls.set("route0",r); closeModal(); if(pageName) closePage(true); render(); scrollTo(0,0);
 }
 document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>go(b.dataset.r));
+new MutationObserver(()=>document.documentElement.classList.toggle("pgopen",!$("#page").classList.contains("hide"))).observe($("#page"),{attributes:true,attributeFilter:["class"]});
 let pageStack=[], closingAll=false;
 function openPage(n){ if(["minigame","mhouse","mtower","mbingo"].includes(n)&&gateBlock()) return; closeModal(); stopGame(); { const sn=ls.get("seenTabs",{}); sn[n==='profile'?'profile10':n]=1; ls.set("seenTabs",sn); } if(pageName&&pageName!==n){ pageStack.push(pageName); history.pushState({p:n},""); } else if(!pageName){ pageStack=[]; history.pushState({p:n},""); } if(n==="news")nsTab="n"; if(n==="stats")nsTab="s"; if(n==="install")iaTab="i"; if(n==="about")iaTab="a"; pageName=n; renderPage(true); if(isAdmin&&(n==="stats"||n==="admin")) loadAdminData(); if(n==="teams") loadTeams(); }
 function closePage(silent){ if(!pageName) return; stopGame(); const d=pageStack.length+1; pageName=null; pageStack=[]; $("#page").classList.add("hide"); if(!silent){ closingAll=true; history.go(-d); setTimeout(()=>{closingAll=false},400) } }
@@ -846,7 +864,20 @@ addEventListener("popstate",()=>{ if(closingAll){ closingAll=false; return } if(
 
 function cdText(){ const ms=bounds().start-nowDate(); if(ms<=0) return ""; const t=Math.floor(ms/1000),p=n=>String(n).padStart(2,"0"),d=Math.floor(t/86400); return `${d}${L(" nap ","d ")}${p(Math.floor(t%86400/3600))}:${p(Math.floor(t%3600/60))}:${p(t%60)}`; }
 function cdHtml(){ if(phase()!=="before") return ""; return `<div class="cdbox"><span>${L("A kihívás indulásáig ennyi idő van hátra:","Time remaining until the challenge begins:")}</span><b data-cd>${cdText()}</b></div>`; }
-setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(e=>{ const t=cdText(); if(e.textContent!==t) e.textContent=t }) },1000);
+const FCOL=["#d7263d","#e0932b","#f2c14e","#2a9d6f","#2c6fa8","#7b4bb7","#e8548c","#1fa5a5"];
+let fcLast=-1;
+function finalCd(){
+  const ms=bounds().start-nowDate(), sec=Math.ceil(ms/1000); let el=document.getElementById("fcd");
+  if(phase()==="before"&&sec>0&&sec<=20){
+    if(!el){ el=document.createElement("div"); el.id="fcd"; el.setAttribute("aria-live","assertive"); document.body.appendChild(el); }
+    if(fcLast!==sec){ fcLast=sec; const col=FCOL[sec%FCOL.length]; el.innerHTML=`<div class="fcn" style="color:${col};text-shadow:0 0 40px ${col}99">${sec}</div><div class="fct">${L("Indul a Karácsonyi Túlélőközpont!","The Christmas Survival Center starts!")}</div>`; }
+  }else if(fcLast>0&&sec<=0&&phase()!=="before"||(fcLast===1&&sec<=0)){
+    if(!el){ el=document.createElement("div"); el.id="fcd"; document.body.appendChild(el); }
+    el.innerHTML=`<div class="fcn" style="color:#2a9d6f;font-size:min(22vw,22vh)">${L("Mehet!","Go!")}</div><div class="fct">${L("Kerüld el a dalokat december 24-ig!","Avoid the songs until December 24!")}</div>`; fcLast=-2;
+    setTimeout(()=>{ document.getElementById("fcd")?.remove(); fcLast=-1; render(); },3500);
+  }else if(el&&fcLast!==-2){ el.remove(); fcLast=-1; }
+}
+setInterval(()=>{ document.querySelectorAll("[data-cd]").forEach(e=>{ const t=cdText(); if(e.textContent!==t) e.textContent=t }); finalCd(); },1000);
 const shareShort=(k)=>L("🎄 Karácsonyi túlélőkihívás: december 1-től kerüld el Mariah, Wham! és Feliz dalát, és versenyezzünk, ki éli túl! 😈 #Mariahrmageddon #Whamageddon","🎄 Christmas survival challenge: from December 1 avoid Mariah, Wham! and Feliz, and let's see who survives! 😈 #Mariahrmageddon #Whamageddon");
 function shareRow(text,url,short){ const t=encodeURIComponent(short||shareShort()), u=encodeURIComponent(url), tt=encodeURIComponent(text);
   const A=[["Facebook",`https://www.facebook.com/sharer/sharer.php?u=${u}`],["X",`https://twitter.com/intent/tweet?text=${t}&url=${u}`],["Reddit",`https://www.reddit.com/submit?url=${u}&title=${t}`],["Threads",`https://www.threads.net/intent/post?text=${t}%20${u}`],["WhatsApp",`https://wa.me/?text=${tt}`],["Telegram",`https://t.me/share/url?url=${u}&text=${t}`],["E-mail",`mailto:?subject=${encodeURIComponent("Karácsonyi Túlélőközpont")}&body=${tt}`]];
@@ -930,7 +961,7 @@ function pageContests(b){
 }
 function pageProps(b){
   if(user&&myPart&&!XPV.loaded&&!XPV.tried) loadXp().then(()=>pageName==="props"&&renderPage(true));
-  b.innerHTML=doorsHtml()+candlesHtml(true)+adventHtml(true)+`<div class="card"><h3>Ajándékfa</h3>${giftTreeSvg()}<p class="mut" style="margin:6px 0 0">${user&&myPart?`Ajándékok a fa alatt: <b>${XPV.st.gifts.length}/8</b>. `:"Belépve gyűjthetsz. "}Keresd a halvány, kattintható ajándékokat az oldalakon: nem mindig és nem mindenhol látszanak.</p></div>`;
+  b.innerHTML=doorsHtml()+candlesHtml(true)+adventHtml(true)+`<div class="card"><div class="infh"><h3>Ajándékfa</h3>${infoS("Keresd a halvány, kattintható ajándékokat az oldalakon: nem mindig és nem mindenhol látszanak.")}</div>${giftTreeSvg()}<p class="mut" style="margin:6px 0 0">${user&&myPart?`Ajándékok a fa alatt: <b>${XPV.st.gifts.length}/8</b>.`:"Belépve gyűjthetsz."}</p></div>`;
 }
 function confetti(){
   if(phase()!=="after"||!user||!myPart||!isAlive()) return "";
@@ -959,8 +990,7 @@ function collectiveHtml(compact){
   if(ph==="after") verdict=ok?`<div class="verdict win">🎉 Legyőztük a Mariahrmageddont! Kollektíve túléltük!</div>`:`<div class="verdict storm">🔥❄️ TÜZES HÓVIHAR MARIAHRMAGEDDON!<br><small>Nem értük el a ${GOAL}%-ot.</small></div>`;
   else if(ph==="before") verdict=`<div class="mut">Eddig ${reg} regisztrált. Minél többen indulunk, annál nagyobb az esélyünk!</div>`;
   else verdict=ok?`<div class="verdict good">✅ A cél felett vagyunk – tartsuk így!</div>`:`<div class="verdict warn">⚠️ A cél alatt vagyunk! Kb. ${need} új meghívott kellene a felhúzásunkhoz.</div>`;
-  return `<div class="card"><h3>🌍 Össznépi cél: a Mariahrmageddon legyőzése</h3>
-  <div class="infh" style="min-height:0;margin:-30px 0 6px"><span></span>${infoS(`Ha a regisztráltak legalább ${GOAL}%-a karácsonyig bent marad, kollektíve túléltük. December 24-ig bármikor kicsúszhatunk, de az új meghívottak megmenthetnek mindenkit. Csak a Mariahrmageddon kiesései számítanak.`)}</div><div class="cbar"><i class="ca" style="width:${pct.toFixed(2)}%"></i><i class="co" style="width:${(100-pct).toFixed(2)}%"></i><span class="goal" style="left:${GOAL}%"><em>${GOAL}% cél</em></span></div>
+  return `<div class="card"><div class="infh"><h3>🌍 Össznépi cél: a Mariahrmageddon legyőzése</h3>${infoS(`Ha a regisztráltak legalább ${GOAL}%-a karácsonyig bent marad, kollektíve túléltük. December 24-ig bármikor kicsúszhatunk, de az új meghívottak megmenthetnek mindenkit. Csak a Mariahrmageddon kiesései számítanak.`)}</div><div class="cbar" style="margin-top:6px"><i class="ca" style="width:${pct.toFixed(2)}%"></i><i class="co" style="width:${(100-pct).toFixed(2)}%"></i><span class="goal" style="left:${GOAL}%"><em>${GOAL}% cél</em></span></div>
   <div class="row" style="margin:6px 0"><span>🟢 Bent van: <b>${alive}</b> (${pct.toFixed(1).replace(".",DEC)}%)</span><span>🔴 Kiesett: <b>${reg-alive}</b></span></div>
   ${verdict}${ph!=="after"?`<button class="sm pri" id="cinv" style="margin-top:8px">👥 Hívj meg még valakit!</button> `:""}<button class="sm" id="cshare" style="margin-top:8px">📘 Megosztás</button> <button class="sm" id="tshare" style="margin-top:8px">🏘️ Települések versenye</button>
   <p class="mut" style="margin:8px 0 0;font-size:.8rem">Állapot: ${stamp(COLL.t)} (néhány percenként frissül)</p></div>`;
@@ -1147,20 +1177,20 @@ async function loadMapSnap(){
   const d=await cachedDoc("mapSnapshot",15*60e3);
   MS=d&&d.year===YEAR?d:null;
   const n=$("#mupd"); if(n) n.textContent=MS?`Adatok állapota: ${stamp(MS.t)} (néhány percenként frissül)`:"Még nincs közzétett kiesés-adat.";
-  const sel=$("#mtown"); if(sel&&MS&&Array.isArray(MS.tw)){ sel.innerHTML=`<option value="">${L("Minden település","All towns")}</option>`+MS.tw.map(t=>`<option value="${esc(t.l)}" ${_tn(t.l)===_tn(mapTown)?"selected":""}>${esc(t.l)} (${t.n})</option>`).join(""); }
+  const sel=$("#mtown"); if(sel&&MS&&Array.isArray(MS.tw)){ sel.innerHTML=`<option value="">${L("Minden település","All towns")}</option>`+MS.tw.map(t=>`<option value="${esc(t.l)}" ${_tn(t.l)===_tn(mapTown)?"selected":""}>${esc(t.l)} (${t.n})</option>`).join(""); window.__plCount&&window.__plCount(); }
   refreshMarkers(true);
 }
 function viewMap(v){
   destroyMap();
-  v.innerHTML=`<h1 style="margin-top:.5em">Térkép</h1>
-  <p class="sub">Hol estek ki a játékosok (településenként összesítve, kb. 1 km-es pontossággal), és mely helyeket érdemes elkerülni.</p>
+  v.innerHTML=`<div class="infh" style="margin-top:.5em"><h1 style="margin:0">Térkép</h1>${infoS("Hol estek ki a játékosok (településenként összesítve, kb. 1 km-es pontossággal), és mely helyeket érdemes elkerülni.")}</div>
   <div class="row" style="margin-bottom:6px"><div>
     <label class="pill"><input type="checkbox" id="lEl" ${showElim?"checked":""}> 🔴 Kiesések</label><label class="pill"><input type="checkbox" id="lDz" ${showDanger?"checked":""}> 🚨 Veszélyzónák</label><label class="pill"><input type="checkbox" id="lSu" ${showSusp?"checked":""}> ⚠️ Feltételezett</label><label class="pill"><input type="checkbox" id="lSf" ${showSafe?"checked":""}> 🛡️ Biztonságos helyek</label></div>
     <div><button class="warn sm" id="addDz">⚠️ Kerülendő hely jelzése</button> <button class="sm szb" id="addSz">🛡️ Biztonságos hely</button></div></div>
   <div class="chips" id="mchips"><button class="chip ${mapFilter==="all"?"sel":""}" data-f="all">Mind</button>${KEYS.map(k=>`<button class="chip ${mapFilter===k?"sel":""}" data-f="${k}">${CH[k].ico} ${CH[k].short}</button>`).join("")}</div>
-  <div class="row" style="margin:6px 0;gap:8px;flex-wrap:nowrap"><label class="mut" for="mtown" style="white-space:nowrap">${L("Játékosok városa","Players' town")}</label><select id="mtown" style="margin:0"><option value="">${L("Minden település","All towns")}</option></select></div>
+  <div class="row" style="margin:6px 0;gap:8px;flex-wrap:nowrap"><label class="mut" for="mtown" style="white-space:nowrap">${L("Játékosok városa","Players' town")}</label><select id="mtown" style="margin:0"><option value="">${L("Minden település","All towns")}</option></select><span class="mut" id="mpl" style="white-space:nowrap;font-size:.85rem"></span></div>
   <div id="map"></div><div style="margin-top:6px">${infoS(`${L("Számmal jelölt kör: az adott területen lévő helyek száma – koppints rá, vagy nagyíts.","Numbered circle: number of places in the area – tap it or zoom in.")} Piros, tömör kör: <b>veszélyzóna</b> – itt már kiesett valaki. Szaggatott, borostyán kör: <b>feltételezett</b> kerülendő hely (hallótávolsággal). Kék pajzs: <b>biztonságos hely</b> – itt nem játsszák a dalokat.`,L("Jelmagyarázat","Legend"))}</div><div class="mut" id="mupd" style="margin-top:6px"></div><div id="merr" class="err"></div>`;
-  $("#mtown").onchange=e=>{ mapTown=e.target.value; refreshMarkers(true) };
+  const plCount=()=>{ const tw=MS?.tw||[]; const tot=tw.reduce((a,t)=>a+(t.n||0),0), sel=mapTown?tw.find(t=>t.l===mapTown)?.n:null; const el=$("#mpl"); if(el) el.textContent=tot?(sel!=null?`${sel} / ${tot} ${L("játékos","players")}`:`${tot} ${L("játékos","players")}`):"" };
+  $("#mtown").onchange=e=>{ mapTown=e.target.value; refreshMarkers(true); plCount() }; setTimeout(plCount,0); window.__plCount=plCount;
   v.querySelectorAll("#mchips .chip").forEach(b=>b.onclick=()=>{mapFilter=b.dataset.f;v.querySelectorAll("#mchips .chip").forEach(x=>x.classList.toggle("sel",x===b));refreshMarkers()});
   $("#lEl").onchange=e=>{showElim=e.target.checked;refreshMarkers()};
   $("#lDz").onchange=e=>{showDanger=e.target.checked;refreshMarkers()};
@@ -1330,7 +1360,7 @@ function pageSafe(b){
   b.innerHTML=`<div class="illus">${IL.safe()}</div>
   <div class="card"><h3>Biztonságos hely – Mariah-mentes zóna</h3><p>Kávézók, éttermek, bárok, boltok jelentkezhetnek: <b>december 1. és 24. között a saját zenei lejátszásukon (playlist, belső rádió) nem játsszák a vállalt dalokat</b>. A jóváhagyott helyek <b>kék pajzzsal</b> kerülnek az App-térképre, a játékosok pedig tudják, hogy ott biztonságban lehetnek.</p>
   <p class="mut">A külső rádiók műsorát nem lehet befolyásolni – ezért a plakáton és a jelentkezésnél jelölhető: „a rádiónk ilyenkor nincs bekapcsolva”, vagy „nincs is rádiónk”.</p>
-  <p><a class="btn" href="plakat/plakat_A4_v3_hu.pdf" target="_blank" rel="noopener">${ico("down")} Plakát (A4, PDF)</a> <a class="btn" href="plakat/plakat_A4_v3_hu.svg" target="_blank" rel="noopener">SVG</a> <a class="btn" href="plakat/plakat_A4_v3_en.pdf" target="_blank" rel="noopener">English PDF</a> <a class="btn" href="plakat/plakat_A4_v3_en.svg" target="_blank" rel="noopener">SVG</a></p>
+  <p><a class="btn" href="plakat/plakat_A4_v2.pdf" target="_blank" rel="noopener">${ico("down")} Plakát (A4, PDF)</a> <a class="btn" href="plakat/plakat_A4_v2.svg" target="_blank" rel="noopener">SVG</a></p>
   <button class="pri wide" id="szgo">${ico("shield")} Hely jelentkeztetése</button></div>
   <div class="card"><h3>Hogyan megy?</h3><ol style="padding-left:1.2em;margin:.3em 0"><li>Nyomtasd ki a plakátot, és tedd ki jól látható helyre.</li><li>Jelentkeztesd a helyet itt: név, cím vagy térképi pont, vállalt dalok, opcionális csendes órák.</li><li>A szervezők jóváhagyják, és a hely kék pajzsként megjelenik az App-térképen.</li></ol></div>`;
   $("#szgo").onclick=()=>user?szModal():loginModal();
@@ -1489,7 +1519,7 @@ function doorIcon(d){const k=d%6,c=["#d7263d","#2c6fa8","#2a9d6f","#e0932b","#8e
 function doorState(d){const n=nowDate(),mo=n.getMonth(),dy=n.getDate();if(n.getFullYear()!==YEAR||!(mo===11&&dy>=d)) return "lock"; if(XPV.loaded&&XPV.st.ev["door"+d]) return "opened"; return "can";}
 function doorsHtml(){
   const ok=user&&myPart;
-  return `<div class="card"><h3>${ico("gift")} Adventi ablakok</h3><p class="mut" style="margin:0 0 8px">Minden napnak egy ablaka van. Nyisd ki, olvasd el, és kapsz érte XP-t. A kimaradt napokat később is kinyithatod. A zöld ablak szövegét bármikor újra elolvashatod, ha rákoppintasz.</p><div class="doors">${Array.from({length:24},(_,i)=>{const d=i+1,st=ok?doorState(d):"lock";return `<button class="door ${st}" data-door="${d}" aria-label="${d}. ablak">${d}</button>`}).join("")}</div></div>`;
+  return `<div class="card"><div class="infh"><h3>${ico("gift")} Adventi ablakok</h3>${infoS("Minden napnak egy ablaka van. Nyisd ki, olvasd el, és kapsz érte XP-t. A kimaradt napokat később is kinyithatod. A zöld ablak szövegét bármikor újra elolvashatod, ha rákoppintasz.")}</div><div class="doors">${Array.from({length:24},(_,i)=>{const d=i+1,st=ok?doorState(d):"lock";return `<button class="door ${st}" data-door="${d}" aria-label="${d}. ablak">${d}</button>`}).join("")}</div></div>`;
 }
 function doorModal(d){
   if(!(user&&myPart)) return;
@@ -1503,8 +1533,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-door]"); i
 function candlesHtml(always){
   const sts=[0,1,2,3].map(candleState); if(!always&&sts.every(s=>s==="off")&&phase()!=="before") return "";
   const can=sts.indexOf("can"), names=["első","második","harmadik","negyedik"];
-  return `<div class="card"><h3>${ico("star")} Adventi koszorú</h3>${wreathSvg()}
-  <p class="mut" style="margin:6px 0 0">${can>=0?L(`Itt a(z) <b>${names[can]}</b> gyertya ideje!`,`Time for the <b>${tr(names[can])}</b> candle!`):sts.every(s=>s==="off")?"Az első gyertya advent első vasárnapján, nov. "+ADV[0].slice(3)+"-én gyújtható.":"Advent vasárnapjain gyújthatsz gyertyát (+25 XP). Ha kihagyod, a hét végén magától ég tovább, csak halványabban."}</p>
+  return `<div class="card"><div class="infh"><h3>${ico("star")} Adventi koszorú</h3>${infoS(sts.every(s=>s==="off")?"Az első gyertya advent első vasárnapján, nov. "+ADV[0].slice(3)+"-én gyújtható.":"Advent vasárnapjain gyújthatsz gyertyát (+25 XP). Ha kihagyod, a hét végén magától ég tovább, csak halványabban.")}</div>${wreathSvg()}
+  ${can>=0?`<p class="mut" style="margin:6px 0 0">${L(`Itt a(z) <b>${names[can]}</b> gyertya ideje!`,`Time for the <b>${tr(names[can])}</b> candle!`)}</p>`:""}
   ${can>=0?`<button class="pri wide" style="margin-top:6px" data-candle="${can}">${L(`Meggyújtom a(z) ${names[can]} gyertyát`,`Light the ${tr(names[can])} candle`)}</button>`:""}</div>`;
 }
 document.addEventListener("click",e=>{ const c=e.target.closest("[data-candle]"); if(!c) return;
@@ -1540,17 +1570,22 @@ async function loadXpLb(){
   const el=$("#xplb"); if(el) el.innerHTML=xpLbHtml();
 }
 const xpLbHtml=()=>XPV.lb?(XPV.lb.length?XPV.lb.map((r,i)=>`<div class="r"><span>${i+1}. <b>${esc(r.nick)}</b>${r.id===user?.uid?" (te)":""}</span><span>${LEVELS[lvlOf(r.xp||0)][1]} · ${r.xp||0} XP</span></div>`).join(""):`<span class="mut">Még nincs adat.</span>`):`<span class="mut">Betöltés…</span>`;
+document.addEventListener("click",async e=>{ if(!e.target.closest("#invlist")) return;
+  modal(`<div class="grip"></div><h3 style="margin:0 0 6px">${L("A meghívottaid","Your invitees")}</h3><div id="invl" class="mut">${L("Betöltés…","Loading…")}</div><button class="wide" id="x" style="margin-top:10px">${L("Bezár","Close")}</button>`); $("#x").onclick=closeModal;
+  try{ const q=await getDocs(query(collection(db,"referrals"),where("ref","==",user.uid),where("year","==",YEAR),limit(50)));
+    const fmt=d=>d?d.toLocaleDateString(LOC,{month:"short",day:"numeric"}):"";
+    $("#invl").innerHTML=q.docs.length?q.docs.map(d=>{const x=d.data();return `<div class="row" style="gap:8px"><span style="flex:1">${esc(x.nick||L("(név nélkül)","(no name)"))}</span><span class="mut">${fmt(x.at?.toDate?.())}</span></div>`}).join("")+`<p class="mut" style="margin:8px 0 0;font-size:.8rem">${L("Csak a becenév látszik, amit a meghívott a regisztrációnál megadott (rejtett profilnál „Rejtőzködő túlélő”). A régebbi meghívottaknál nincs név.","Only the nickname given at sign-up is shown (“Hidden survivor” for hidden profiles). Older invitees have no name.")}</p>`:L("Még senki.","Nobody yet."); }catch(err){ $("#invl").textContent=msg(err) } });
 function xpSectionsHtml(){
   if(!XPV.loaded) return `<div class="card"><p class="mut" style="margin:0">XP betöltése…</p></div>`;
   return `${xpCardHtml()}
-  <div class="card"><h3>Hogyan gyűjthetsz XP-t?</h3><ul style="padding-left:1.1em;margin:.3em 0">
+  <div class="card"><div class="infh"><h3>Hogyan gyűjthetsz XP-t?</h3>${infoS(`<ul style="padding-left:1.1em;margin:.3em 0">
    <li>Napi első belépés: <b>5 XP</b> (3, 7, 14 napos sorozatnál bónusz)</li><li>Mini játék: <b>2 XP</b> túlélt naponként, napi max. 20</li>
    <li>Csapat létrehozása <b>15</b>, csatlakozás <b>5</b></li><li>Hely ajánlása: <b>10</b></li><li>Szabályok, GYIK, Képek első megnyitása: <b>3–3</b></li>
    <li>Barátod regisztrált a linkeddel: <b>20</b></li><li>Adventi gyertya: <b>25</b></li>
    <li>Halvány sapkák és ajándékok az oldalakon: <b>10</b> / <b>8</b></li></ul>
-   <p class="mut" style="margin:0">Sapkák: ${XPV.st.hats.length}/5 · Ajándékok: ${XPV.st.gifts.length}/8 (az Ünnepi kellékek oldalon látod).</p></div>
+   <p class="mut" style="margin:0">Sapkák: ${XPV.st.hats.length}/5 · Ajándékok: ${XPV.st.gifts.length}/8 (az Ünnepi kellékek oldalon látod).</p>`)}</div></div>
   <div class="card"><h3>Kitűzők</h3>${pinsHtml()}</div>
-  <div class="card"><h3>Meghívások</h3><p style="margin:0 0 6px">Eddig <b>${XPV.st.inv||0}</b> barátod regisztrált a meghívó linkeddel.</p><button class="pri sm" id="xinv">${ico("send")} Meghívó küldése</button></div>
+  <div class="card"><h3>Meghívások</h3><p style="margin:0 0 6px">${L("Eddig","So far")} ${(XPV.st.inv||0)>0?`<button class="sm" id="invlist" style="padding:2px 12px;font-weight:800" title="${L("Kik ők?","Who are they?")}">${XPV.st.inv}</button>`:`<b>0</b>`} ${L("barátod regisztrált a meghívó linkeddel.","friend(s) registered with your invite link.")}</p><button class="pri sm" id="xinv">${ico("send")} Meghívó küldése</button></div>
   <div class="card lbx"><h3>${ico("trophy")} XP-ranglista</h3><div id="xplb">${xpLbHtml()}</div></div>`;
 }
 function bindXp(b){ b.querySelector("#xinv")?.addEventListener("click",()=>inviteSheet()); if(XPV.loaded) loadXpLb(); }
@@ -1678,7 +1713,7 @@ function newsShare(it){
 }
 function pageNews(b){
   ls.set("newsRead",NEWS.map(n=>n.id));
-  b.innerHTML=NEWS.length?NEWS.map((n,i)=>`<div class="card">${newsBody(n)}${n.share?`<button class="sm" data-nsh="${i}">📤 Megosztás</button>`:""}<div class="mut" style="margin-top:6px">${n.at?new Date(n.at).toLocaleDateString(LOC):""}</div></div>`).join(""):`<div class="empty">${ico("snowman")}Még nincs közlemény.</div>`;
+  b.innerHTML=NEWS.length?NEWS.map((n,i)=>`<div class="card">${newsBody(n)}${n.share?`<button class="sm" data-nsh="${i}">📤 Megosztás</button>`:""}<div class="mut" style="margin-top:6px">${n.at?new Date(n.at).toLocaleDateString(LOC):""}</div></div>`).join(""):`<div class="empty">${SNOWDOG}${L("Még nincs közlemény.","No announcements yet.")}</div>`;
   b.querySelectorAll("[data-nsh]").forEach(x=>x.onclick=()=>newsShare(NEWS[+x.dataset.nsh]));
 }
 function compressImage(file,maxW=800,maxB=70000){
@@ -1753,6 +1788,40 @@ function pageTips(b){
 let MYMSGS=null;
 async function loadMyMsgs(){ if(!user) return; const uid=user.uid; try{ const sn=await getDocs(query(collection(db,"messages"),where("uid","==",uid))); MYMSGS={uid,list:sn.docs.map(d=>({id:d.id,...d.data()})).filter(m=>m.reply).sort((a,c)=>(c.repliedAt?.seconds||0)-(a.repliedAt?.seconds||0)).slice(0,5)}; }catch(e){ MYMSGS={uid,list:[]}; console.warn("mymsgs",e.code||e) } if(pageName==="profile") renderPage(true); }
 function myMsgsHtml(){ if(!MYMSGS||MYMSGS.uid!==user.uid||!MYMSGS.list.length) return ""; return `<div class="card"><h3>${ico("mail")} ${L("Üzenet a Káeftétől","Message from Káefte")}</h3>${MYMSGS.list.map(m=>`<div style="margin:0 0 8px"><div class="mut">${L("Te írtad:","You wrote:")} ${esc(m.text.slice(0,120))}</div><div class="ans"><b>${L("Válasz:","Reply:")}</b> ${esc(m.reply)}</div></div>`).join("")}</div>`; }
+/* ---------- Front-összesítő (profil) + letölthető kép ---------- */
+function myFronts(){
+  const o=[]; const f=XTC.me||{};
+  KEYS.forEach(k=>{ if(!joinedOf(k)) return; const e=myElim(k); o.push({n:CH[k].name,sub:CH[k].song,col:CH[k].accent,d:ICONS[CHI[k]],vb:24,out:!!e,t:e?.occurredAt?.toDate?.()?.getTime()}); });
+  XKEYS.forEach(k=>{ if(!(k in f)&&!(k==="twins"&&(("twinsA" in f)||("twinsB" in f)))) return; const v=f[k]; if(typeof v!=="number") return; o.push({n:XT[k].name,sub:"Xtra",col:"#2c6fa8",m:MIC[XT[k].mi]||"",vb:32,out:v>0,t:v>0?v:null}); });
+  return o;
+}
+const BIGOK='<svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#2a9d6f"/><path d="M13 25l8 8 15-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const BIGNO='<svg viewBox="0 0 48 48" width="40" height="40"><circle cx="24" cy="24" r="22" fill="#d7263d"/><path d="M15 15l18 18M33 15L15 33" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
+function frontsCardHtml(){
+  if(!user||!myPart) return "";
+  if(XTC.me===undefined&&!XTC._l){ XTC._l=1; getDoc(doc(db,"games",String(YEAR),"xtra",user.uid)).then(sn=>{ XTC.me=sn.exists()?(sn.data().f||{}):{}; if(pageName==="profile") renderPage(true) }).catch(()=>{ XTC.me={}; }); }
+  const F=myFronts(); if(!F.length) return "";
+  const fmt=ms=>ms?new Date(ms).toLocaleString(LOC,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  return `<div class="card"><h3>${L("Ezeken a frontokon harcolsz","The fronts you are fighting on")}</h3>${F.map(x=>`<div class="row" style="gap:10px;align-items:center;margin:6px 0"><span class="ico" style="background:${x.col};color:#fff;border-radius:50%;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center"><svg viewBox="0 0 ${x.vb} ${x.vb}" width="24" height="24" fill="none" stroke="currentColor" stroke-width="${x.vb===24?1.8:1.6}" stroke-linecap="round" stroke-linejoin="round">${x.d?`<path d="${x.d}"/>`:x.m}</svg></span><span style="flex:1;min-width:0"><b>${esc(x.n)}</b><br><span class="mut" style="font-size:.82rem">${x.out?L("Kiestél","Out")+(x.t?": "+fmt(x.t):""):L("Bent vagy","You are in")}</span></span>${x.out?BIGNO:BIGOK}</div>`).join("")}<button class="sm" id="frimg" style="margin-top:6px">${ico("down")} ${L("Letöltés képként","Download as image")}</button></div>`;
+}
+async function frontsImage(){
+  const F=myFronts(), W=1080, rowH=150, H=330+F.length*rowH+150, nick=esc(myPart?.nick||userDoc?.nick||"");
+  const fmt=ms=>ms?new Date(ms).toLocaleString(LOC,{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}):"";
+  let rows=""; F.forEach((x,i)=>{ const y=300+i*rowH;
+    rows+=`<rect x="60" y="${y}" width="960" height="${rowH-18}" rx="28" fill="#fff" stroke="#cfe0ee" stroke-width="3"/><circle cx="135" cy="${y+66}" r="42" fill="${x.col}"/><g transform="translate(${135-26} ${y+66-26}) scale(${52/x.vb})" fill="none" stroke="#fff" stroke-width="${x.vb===24?1.8:1.6}" stroke-linecap="round" stroke-linejoin="round">${x.d?`<path d="${x.d}"/>`:x.m}</g>
+    <text x="205" y="${y+62}" font-size="40" font-weight="800" fill="#16324f">${esc(x.n)}</text><text x="205" y="${y+100}" font-size="28" fill="#5b7189">${x.out?esc(L("Kiestem","Out"))+(x.t?" · "+esc(fmt(x.t)):""):esc(L("Bent vagyok","Still in"))}</text>
+    ${x.out?`<circle cx="940" cy="${y+66}" r="42" fill="#d7263d"/><path d="M920 ${y+46}l40 40M960 ${y+46}l-40 40" stroke="#fff" stroke-width="12" stroke-linecap="round"/>`:`<circle cx="940" cy="${y+66}" r="42" fill="#2a9d6f"/><path d="M918 ${y+68}l16 16 32-36" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>`}`; });
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe6f7"/><stop offset="1" stop-color="#f7fbfe"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#g)"/>
+  <rect x="14" y="14" width="${W-28}" height="${H-28}" rx="30" fill="none" stroke="#d7263d" stroke-width="10"/><rect x="14" y="14" width="${W-28}" height="${H-28}" rx="30" fill="none" stroke="#fff" stroke-width="10" stroke-dasharray="22 22"/>
+  <text x="540" y="120" text-anchor="middle" font-size="50" font-weight="800" fill="#16324f">${esc(L("Ezeken a frontokon harcolok","The fronts I am fighting on"))}</text>
+  <text x="540" y="180" text-anchor="middle" font-size="36" font-weight="700" fill="#2c6fa8">${nick}</text>
+  <text x="540" y="240" text-anchor="middle" font-size="28" fill="#5b7189">${esc(L("Karácsonyi Túlélőközpont · "+YEAR,"Christmas Survival Center · "+YEAR))}</text>${rows}
+  <text x="540" y="${H-70}" text-anchor="middle" font-size="30" font-weight="700" fill="#16324f">${esc(L("Kibírod karácsonyi slágerek nélkül?","Can you last without Christmas hits?"))}</text><text x="540" y="${H-30}" text-anchor="middle" font-size="26" fill="#2c6fa8">bela23ah.github.io/mariahrmageddon</text></svg>`;
+  const img=new Image(); await new Promise((ok,no)=>{ img.onload=ok; img.onerror=no; img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg) });
+  const c=document.createElement("canvas"); c.width=W*2; c.height=H*2; const x=c.getContext("2d"); x.scale(2,2); x.drawImage(img,0,0,W,H);
+  const a=document.createElement("a"); a.href=c.toDataURL("image/png"); a.download=`frontok_${YEAR}.png`; document.body.appendChild(a); a.click(); a.remove();
+}
+document.addEventListener("click",e=>{ if(e.target.closest("#frimg")) frontsImage().catch(err=>alert(err.message||err)); });
 function pageProfile(b){
   if(!user){b.innerHTML=`<div class="card"><p>Nem vagy belépve.</p><button class="pri" id="pl">Belépés / regisztráció</button></div>`;$("#pl").onclick=()=>{closePage();loginModal()};return}
   if(!myPart){b.innerHTML=`<div class="card"><p>Még nincs beállított részvételed ${YEAR}-re.</p><button class="pri" id="po">Beállítás</button></div><div class="card"><button class="wide" id="lo">Kilépés</button></div>`;$("#po").onclick=()=>{closePage();onboarding()};$("#lo").onclick=async()=>{await signOut(auth);closePage()};return}
@@ -1768,9 +1837,9 @@ function pageProfile(b){
   ${myPart.mode==="classic"?(noElim?`<button class="sm" id="todh">${L("Váltás Die Hard módra","Switch to Die Hard")}</button><p class="mut">${L("Csak addig lehetséges, amíg nem estél ki sehol.","Possible only until you are out of every front.")}</p>`:`<p class="mut">${L("Kiesés után a mód már nem váltható.","After a knock-out the mode cannot be changed.")}</p>`):(noElim?`<button class="sm" id="tocl">${L("Meghátrálok, ehhez még nem vagyok elég kemény","I back down, I am not tough enough yet")}</button><p class="mut">${L("Visszaléphetsz Hagyományos módra, amíg nem estél ki sehol.","You can step back to Traditional until you are out of every front.")}</p>`:`<p class="mut">${L("Kiesés után a mód már nem váltható.","After a knock-out the mode cannot be changed.")}</p>`)}
   <label class="chk" style="margin-top:10px"><input type="checkbox" id="pub" ${myPart.publicProfile?"checked":""}> <span>A nevem látszhat a csapatokban és a ranglistán</span></label>
   <label class="chk"><input type="checkbox" id="remt" ${rem?.optIn?"checked":""}> <span>📧 „Élsz még?” e-mail emlékeztető, ha 3 napig nem lépek be</span></label><label class="chk"><input type="checkbox" id="nwt" ${ls.get("newsOff",false)?"":"checked"}> <span>📢 Felugró közlemények mutatása</span></label><div class="err" id="perr"></div></div>
-  <div class="card"><h3>🏘️ Lakóhely</h3><p class="mut" style="margin:0 0 6px">A települések versenyében számítunk (csak összesítve látszik, a neved nem).</p><input id="homep" list="clh2" maxlength="60" value="${esc(myPart.home||"")}" placeholder="pl. Kecskemét"><datalist id="clh2">${Object.keys(CITY).map(c=>`<option>${c}</option>`).join("")}</datalist><label style="margin-top:6px">${L("Ország","Country")}</label><select id="homec2">${countryOptions(myPart.country||"")}</select><button class="sm" id="homes">Mentés</button></div>
+  ${frontsCardHtml()}<div class="card"><h3>🏘️ Lakóhely</h3><p class="mut" style="margin:0 0 6px">A települések versenyében számítunk (csak összesítve látszik, a neved nem).</p><input id="homep" list="clh2" maxlength="60" value="${esc(myPart.home||"")}" placeholder="pl. Kecskemét"><datalist id="clh2">${Object.keys(CITY).map(c=>`<option>${c}</option>`).join("")}</datalist><label style="margin-top:6px">${L("Ország","Country")}</label><select id="homec2">${countryOptions(myPart.country||"")}</select><button class="sm" id="homes">Mentés</button></div>
   <div class="card"><button class="wide" id="lo">Kilépés</button></div>
-  <div class="card"><h3>Adataim</h3><p class="mut">Ha törlöd a fiókodat, a profilod, a részvételeid, a kiesés-bejelentéseid, a ranglista-eredményed és az emlékeztető-beállításod végleg törlődik, és kilépsz a csapatokból.</p><button class="wide" id="del" style="color:var(--red)">Fiókom és adataim törlése</button></div>`;
+  <div class="card"><div class="infh"><h3>Adataim</h3>${infoS("Ha törlöd a fiókodat, a profilod, a részvételeid, a kiesés-bejelentéseid, a ranglista-eredményed és az emlékeztető-beállításod végleg törlődik, és kilépsz a csapatokból.")}</div><button class="wide" id="del" style="color:var(--red)">Fiókom és adataim törlése</button></div>`;
   bindXp(b);
   $("#nks").onclick=async()=>{ const e=$("#nke"); e.textContent=""; try{ await renameNick($("#nk").value); $("#nks").textContent="Mentve ✓"; render(); }catch(err){ e.textContent=err.message==="taken"?"Ez a becenév már foglalt.":(err.code?msg(err):err.message) } };
   $("#todh")?.addEventListener("click",async()=>{ if(!confirm("Biztosan Die Hard módra váltasz? Mindhárom fronton egyszerre indulsz."))return;
@@ -1848,7 +1917,11 @@ const XT={
 };
 const TWS={A:["Let It Snow","twinsA"],B:["Let It Go","twinsB"]};
 const XKEYS=Object.keys(XT);
-const XTC={t:0,rows:null,busy:false,open:null};
+const XTYT={rockin:"https://www.youtube.com/watch?v=TFsZy9t-qDc",jinglehell:"https://www.youtube.com/watch?v=279VzBwpx1Q",csondor:"https://www.youtube.com/watch?v=9yVZmMGjx6w"};
+const ytBtn=k=>XTYT[k]?` <button class="yt" data-yt="${k}" title="${L("A dal meghallgatása (kiesést jelenthet!)","Listen to the song (may knock you out!)")}" aria-label="YouTube">▶</button>`:"";
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-yt]"); if(!b) return; const k=b.dataset.yt;
+  if(confirm(L("Ez a dal meghallgatását jelenti. Ha még bent vagy ezen a fronton, kiesel! Megnyitod a YouTube-videót?","This means listening to the song. If you are still in this front, you are out! Open the YouTube video?"))) window.open(XTYT[k],"_blank","noopener"); });
+const XTC={t:0,rows:null,busy:false,open:null,me:undefined};
 async function xtraLoad(force){
   if(!user) return [];
   if(!force&&XTC.rows&&Date.now()-XTC.t<180e3) return XTC.rows;
@@ -1857,7 +1930,7 @@ async function xtraLoad(force){
 }
 async function xtraSave(f){
   const nick=(myPart&&myPart.publicProfile===false)?"Rejtőzködő túlélő":(userDoc?.nick||myPart?.nick||"Játékos");
-  await setDoc(doc(db,"games",String(YEAR),"xtra",user.uid),{nick,f,t:serverTimestamp()});
+  await setDoc(doc(db,"games",String(YEAR),"xtra",user.uid),{nick,f,t:serverTimestamp()}); XTC.me=f;
   XTC.rows=null; XTC.t=0;
 }
 function xtraRank(rows,k){
@@ -1879,7 +1952,7 @@ function xtraCard(k,rows,mine){
     const pan=XTC.open==="twins"&&XTC.song?`<div style="margin-top:6px"><label class="mut">${L("Mikor hallottad:","When did you hear")} ${TWS[XTC.song][0]}?<input type="datetime-local" id="xdt" style="display:block;margin:4px 0"></label><button class="btn danger" data-tw2="${XTC.song}">${L("Mentés","Save")}</button> <button class="btn" data-xc>${L("Mégse","Cancel")}</button></div>`:"";
     ctl=`<div style="margin-top:6px"><div class="mut" style="margin-bottom:2px">${L("Akkor esel ki, ha mindkettőt meghallottad:","You are out when you have heard both:")}</div>${song("A")}${song("B")}${pan}</div>`;
   }
-  return `<div class="card"><div class="row" style="gap:8px"><span class="ico xi">${mic(x.mi,30)}</span><b style="flex:1">${esc(x.name)}</b>${st===0?`<span class="tag alive">${L("bent vagy","you're in")}</span>`:""}</div><p class="mut" style="margin:4px 0">${L(x.hu,x.en)}</p>${ctl}
+  return `<div class="card"><div class="row" style="gap:8px"><span class="ico xi">${mic(x.mi,30)}</span><b style="flex:1">${esc(x.name)}${ytBtn(k)}</b>${st===0?`<span class="tag alive">${L("bent vagy","you're in")}</span>`:""}</div><p class="mut" style="margin:4px 0">${L(x.hu,x.en)}</p>${ctl}
   <div style="margin-top:8px"><div class="mut" style="margin-bottom:4px">${L("Ranglista","Leaderboard")}: ${list.length} ${L("játékos","players")}, ${alive} ${L("még bent","still in")}</div>${top.length?top.map(row).join(""):`<div class="mut">${L("Még senki nem szállt be.","Nobody has joined yet.")}</div>`}${meIdx>=10?`<div class="mut" style="margin:4px 0">…</div>${row(list[meIdx],meIdx)}`:""}</div></div>`;
 }
 const CHI={mariah:"santa",wham:"heartb",feliz:"guitar"};
@@ -1965,8 +2038,8 @@ function pageGloss(b){
   const uni=[["Mariahrmageddon",L("Fővonal: Mariah Carey – All I Want for Christmas Is You (1994). Hagyományos mód (egymás utáni frontok) és Die Hard mód (mindhárom egyszerre).","Main line: Mariah Carey – All I Want for Christmas Is You (1994). Traditional chain mode and Die Hard mode (all three at once).")],
     ["Whamageddon",L("Wham! – Last Christmas (1984). A világ legnépszerűbb geddonja, a whamageddon.com indította.","Wham! – Last Christmas (1984). The world's most popular geddon, started by whamageddon.com.")],
     ["Feliznavidageddon",L("José Feliciano – Feliz Navidad (1970). A Káefte saját ötlete.","José Feliciano – Feliz Navidad (1970). The Káefte's own idea.")],
-    ...XKEYS.map(k=>[XT[k].name+" (Xtra)",L(XT[k].hu,XT[k].en)])];
-  b.innerHTML=`<div class="card"><h3>${L("Geddon-univerzum","Geddon universe")}</h3><p class="mut" style="margin:0 0 8px">${L("A fővonal a Mariahrmageddon marad. Település- és csapatverseny két kategóriában van: hagyományos Mariahrmageddon és a Die Hard (mindhárom front). Az Xtra frontok külön ranglistán futnak.","The main line stays Mariahrmageddon. Town and team contests have two categories: traditional Mariahrmageddon and Die Hard (all three fronts). Xtra fronts run on their own leaderboards.")}</p>${uni.map(([n,t])=>`<p style="margin:0 0 6px"><b>${esc(n)}</b> – ${esc(t)}</p>`).join("")}<p style="margin:10px 0 6px"><b>${L("Rokon játék: Little Drummer Boy Challenge","Related game: Little Drummer Boy Challenge")}</b> – ${L("Michael Alan Peck 2016 óta futó kihívása: a „The Little Drummer Boy” a tiltott dal; aki tudatosan meghallja, kiesik. Érdekes szabályai: aki szándékosan másnak lejátssza a dalt, maga esik ki; a felismerhető dallamrészlet és a lejátszás közben látott dalszöveg-felirat is számít; halálos filmek listája és biztonságos playlistek is vannak.","Michael Alan Peck's challenge, running since 2016: “The Little Drummer Boy” is the forbidden song; whoever knowingly hears it is out. Notable rules: whoever deliberately plays it to someone else is out themselves; any recognisable snippet and lyrics shown as subtitles while it plays count; there is a list of deadly films and safe playlists.")} <a class="lnk" href="https://littledrummerboychallenge.com/" target="_blank" rel="noopener">littledrummerboychallenge.com</a></p><p style="margin:8px 0 0"><button class="btn xstar" id="gx">${ico("star")} ${L("Xtra frontok megnyitása","Open Xtra fronts")} ${ico("star")}</button></p></div>
+    ...XKEYS.map(k=>[XT[k].name+" (Xtra)",L(XT[k].hu,XT[k].en),k])];
+  b.innerHTML=`<div class="card"><h3>${L("Geddon-univerzum","Geddon universe")}</h3><p class="mut" style="margin:0 0 8px">${L("A fővonal a Mariahrmageddon marad. Település- és csapatverseny két kategóriában van: hagyományos Mariahrmageddon és a Die Hard (mindhárom front). Az Xtra frontok külön ranglistán futnak.","The main line stays Mariahrmageddon. Town and team contests have two categories: traditional Mariahrmageddon and Die Hard (all three fronts). Xtra fronts run on their own leaderboards.")}</p>${uni.map(([n,t,k])=>`<p style="margin:0 0 6px"><b>${esc(n)}</b>${k?ytBtn(k):""} – ${esc(t)}</p>`).join("")}<p style="margin:10px 0 6px"><b>${L("Rokon játék: Little Drummer Boy Challenge","Related game: Little Drummer Boy Challenge")}</b> – ${L("Michael Alan Peck 2016 óta futó kihívása: a „The Little Drummer Boy” a tiltott dal; aki tudatosan meghallja, kiesik. Érdekes szabályai: aki szándékosan másnak lejátssza a dalt, maga esik ki; a felismerhető dallamrészlet és a lejátszás közben látott dalszöveg-felirat is számít; halálos filmek listája és biztonságos playlistek is vannak.","Michael Alan Peck's challenge, running since 2016: “The Little Drummer Boy” is the forbidden song; whoever knowingly hears it is out. Notable rules: whoever deliberately plays it to someone else is out themselves; any recognisable snippet and lyrics shown as subtitles while it plays count; there is a list of deadly films and safe playlists.")} <a class="lnk" href="https://littledrummerboychallenge.com/" target="_blank" rel="noopener">littledrummerboychallenge.com</a></p><p style="margin:8px 0 0"><button class="btn xstar" id="gx">${ico("star")} ${L("Xtra frontok megnyitása","Open Xtra fronts")} ${ico("star")}</button></p></div>
   <div class="card"><h3>${L("Szlengszótár","Slang dictionary")}</h3><p class="mut" style="margin:0 0 6px">${L("Ezeket a kifejezéseket nem fordítjuk, így élnek a nemzetközi játékban.","We do not translate these terms: this is how they live in the international game.")}</p>${dl(GLOSS.ours.concat(GLADD))}</div>
   <div class="card"><h3>Terms and phrases (r/Whamageddon)</h3><p class="mut" style="margin:0 0 6px">${L("A Whamageddon-közösség gyűjtése, magyarra tömören átfogalmazva. Eredeti gyűjtés: u/Double-Agent77, r/Whamageddon, 2024. A Mariahrmageddon saját szótárát az r/Mariahrmageddon közösségével állítjuk össze.","Collected by the Whamageddon community, paraphrased. Original collection: u/Double-Agent77, r/Whamageddon, 2024. We are compiling Mariahrmageddon's own glossary with the r/Mariahrmageddon community.")}</p>${dl(GLOSS.reddit)}<p style="margin:6px 0 0"><a class="lnk" href="${GLOSS.src}" target="_blank" rel="noopener">${L("Az eredeti gyűjtés a Reddit-en","The original collection on Reddit")}</a> · <a class="lnk" href="${esc(REDDIT_URL)}" target="_blank" rel="noopener">r/Mariahrmageddon</a></p></div>`;
   b.querySelector("#gx").onclick=()=>openPage("xtra");
@@ -2219,7 +2292,7 @@ onboarding._go=function(){
         }
         t.set(doc(db,"participations",`${YEAR}_${user.uid}`),{uid:user.uid,year:YEAR,nick:pub?nick:"Rejtőzködő túlélő",mode,challenges:chs,publicProfile:pub,...(homeV?{home:homeV}:{}),...(cV&&cV!=="HU"?{country:cV}:{}),joinedAt:serverTimestamp()});
       });
-      { const rf=ls.get("pendingRef",null); if(rf&&rf!==user.uid){ try{ await setDoc(doc(db,"referrals",`${YEAR}_${user.uid}`),{ref:rf,year:YEAR,uid:user.uid,at:serverTimestamp()}); }catch(e){ console.warn(e) } } ls.set("pendingRef",null); }
+      { const rf=ls.get("pendingRef",null); if(rf&&rf!==user.uid){ try{ await setDoc(doc(db,"referrals",`${YEAR}_${user.uid}`),{ref:rf,year:YEAR,uid:user.uid,nick:(pub?nick:"Rejtőzködő túlélő"),at:serverTimestamp()}); }catch(e){ console.warn(e) } } ls.set("pendingRef",null); }
       userDoc=userDoc||{nick,nickKey:key}; closeModal(); render(); if(wantRem) setReminder(true).catch(console.error); setTimeout(checkPendingTeam,800);
     }catch(e){$("#er").textContent=e.message==="taken"?"Ez a becenév már foglalt, válassz másikat.":msg(e)}
   };
@@ -2560,11 +2633,11 @@ function teamMini(t){
 function pageTeams(b){
   if(!user||!myPart){ b.innerHTML=`<div class="card"><p>A csapatokhoz előbb lépj be, és állítsd be a játékmódodat.</p><button class="pri" id="tl">Tovább</button></div>`; $("#tl").onclick=()=>{closePage();user?onboarding():loginModal()}; return }
   b.innerHTML=`<div class="illus">${IL.team()}</div><div class="card"><h3>👥 Hívd meg a barátaidat</h3><p class="mut" style="margin:0 0 8px">Versenyezzetek, ki éli túl tovább! Hozz létre egy csapatot, és küldd el a meghívó linkjét.</p>
-   <label>Csapat neve</label><input id="tn" maxlength="30" placeholder="pl. Irodai túlélők"><label>Mit mérjen a csapat versenye?</label><label class="chk"><input type="radio" name="tsc" value="mariah" checked> <span><b>Csak a Mariahrmageddont</b> – a főjáték; mindenki egyenlő eséllyel indul.</span></label><label class="chk"><input type="radio" name="tsc" value="all"> <span>${L("<b>Mindhárom kihívást</b> – a játékos akkor esik ki a csapatversenyből, ha mindhárom frontról kiesett: hagyományos módban a lánc végén (Feliz), Die Hardban bármilyen sorrendben. Egy front elvesztése még nem a vége.","<b>All three challenges</b> – a player is out of the team contest once they are out of all three fronts: at the end of the chain (Feliz) in Traditional mode, in any order in Die Hard. Losing one front is not the end.")}</span></label><button class="pri wide" id="tc">Csapat létrehozása</button><div class="err" id="terr"></div></div>
+   <label>Csapat neve</label><input id="tn" maxlength="30" placeholder="pl. Irodai túlélők"><div class="infh" style="min-height:26px"><label style="margin:0">Mit mérjen a csapat versenye?</label>${infoS(`<p style="margin:0 0 6px"><b>Csak a Mariahrmageddont</b> – a főjáték; mindenki egyenlő eséllyel indul.</p><p style="margin:0">${L("<b>Mindhárom kihívást</b> – a játékos akkor esik ki a csapatversenyből, ha mindhárom frontról kiesett: hagyományos módban a lánc végén (Feliz), Die Hardban bármilyen sorrendben. Egy front elvesztése még nem a vége.","<b>All three challenges</b> – a player is out of the team contest once they are out of all three fronts: at the end of the chain (Feliz) in Traditional mode, in any order in Die Hard. Losing one front is not the end.")}</p>`)}</div><label class="chk"><input type="radio" name="tsc" value="mariah" checked> <span><b>Csak a Mariahrmageddont</b></span></label><label class="chk"><input type="radio" name="tsc" value="all"> <span><b>${L("Mindhárom kihívást","All three challenges")}</b></span></label><button class="pri wide" id="tc">Csapat létrehozása</button><div class="err" id="terr"></div></div>
    <div class="card"><label>Kaptál meghívó kódot? (6 karakter)</label><input id="tj" maxlength="6" style="text-transform:uppercase" value="${esc(ls.get("pendingTeam","")||"")}"><button class="wide" id="tjb">Csatlakozás kóddal</button></div>
    <div class="card"><button class="wide" id="tinv">📤 Általános meghívó küldése (csapat nélkül)</button></div>
-   <h2>Csapataid</h2>${TEAMS===null?"<p class='mut'>Betöltés…</p>":(TEAMS.length?TEAMS.map(teamCard).join(""):`<div class="empty">${ico("snowman")}Még nem vagy egy csapatban sem.</div>`)}
-   <p class="mut">${L("Rangsor a csapaton belül: az áll elöl, akinek több frontja él még (hagyományos módban a hátralévő kihívások, Die Hardban a még nem elvesztett geddonok). Egyenlő frontszámnál döntetlen. A kiesettek közül az áll előrébb, aki tovább bírta. Ha a csapat versenyszáma csak a Mariahrmageddon, akkor csak az számít. (M = Mariah, W = Wham, F = Feliz)","Ranking inside a team: whoever has more fronts still alive leads (in Traditional mode the challenges still ahead, in Die Hard the geddons not yet lost). Equal fronts are a tie. Among those who are out, the one who lasted longer ranks higher. If the team contest is Mariahrmageddon only, only that one counts. (M = Mariah, W = Wham, F = Feliz)")}</p>`;
+   <h2>Csapataid</h2>${TEAMS===null?"<p class='mut'>Betöltés…</p>":(TEAMS.length?TEAMS.map(teamCard).join(""):`<div class="empty">${SNOWDOG}${L("Még nem vagy egy csapatban sem.","You are not in any team yet.")}</div>`)}
+   <div class="infh" style="margin-top:10px"><b>${L("Hogyan számít a rangsor?","How is the ranking counted?")}</b>${infoS(L("Rangsor a csapaton belül: az áll elöl, akinek több frontja él még (hagyományos módban a hátralévő kihívások, Die Hardban a még nem elvesztett geddonok). Egyenlő frontszámnál döntetlen. A kiesettek közül az áll előrébb, aki tovább bírta. Ha a csapat versenyszáma csak a Mariahrmageddon, akkor csak az számít. (M = Mariah, W = Wham, F = Feliz)","Ranking inside a team: whoever has more fronts still alive leads (in Traditional mode the challenges still ahead, in Die Hard the geddons not yet lost). Equal fronts are a tie. Among those who are out, the one who lasted longer ranks higher. If the team contest is Mariahrmageddon only, only that one counts. (M = Mariah, W = Wham, F = Feliz)"))}</div>`;
   $("#tc").onclick=async()=>{ const n=$("#tn").value.trim(); if(n.length<2) return $("#terr").textContent="Adj nevet a csapatnak (min. 2 karakter)."; try{ const code=await createTeam(n,document.querySelector('input[name=tsc]:checked')?.value); inviteSheet(code) }catch(e){ $("#terr").textContent=e.code?msg(e):e.message } };
   $("#tjb").onclick=async()=>{ const c=$("#tj").value.trim(); if(c.length!==6) return $("#terr").textContent="A kód 6 karakter."; try{ await joinTeam(c) }catch(e){ $("#terr").textContent=e.code?msg(e):e.message } };
   $("#tinv").onclick=()=>inviteSheet();
@@ -2751,7 +2824,7 @@ const mgThumb=k=>{ const h='<svg class="mgth" viewBox="0 0 120 80" aria-hidden="
 function pageMinis(b){
   mgLoadXp();
   const G=[["minigame","run",L("Fülvédő futam","Earmuff Run"),L("Éld túl a 24 napot, 1 perc = 1 nap.","Survive 24 days, 1 minute = 1 day."),null],["mhouse","house",L("Betörők ellen","Burglar Defense"),L("Építs csapdákat, és védd meg a házat.","Build traps and defend the house."),"house"],["mtower","tower",L("Toronyépítő","Tower Builder"),L("Rakd egymásra az emeleteket, amíg a hős mászik.","Stack the floors while the hero climbs."),"tower"],["mbingo","bingo",L("Karácsonyi bingó","Christmas Bingo"),L("Pipáld, amit az ünnepeken megélsz.","Tick what you live through at the holidays."),"bingo"]];
-  b.innerHTML=`<p class="mut" style="margin:4px 0 10px">${L("Rövid játékok a várakozáshoz. Belépve XP-t és helyet kapsz a ranglistán.","Short games for waiting around. Sign in to earn XP and a place on the leaderboard.")}</p><div class="mgcards">${G.map(([r,t,n,d,g])=>`<button class="card mgcard" data-go="${r}">${mgThumb(t)}<div><b>${n}</b><span>${d}</span>${g&&hsBest(g)?`<span class="tag">${L("Rekordod:","Your best:")} ${hsBest(g)} ${HSG[g][1]}</span>`:""}</div></button>`).join("")}</div>`;
+  b.innerHTML=`<div class="infh" style="margin:4px 0 10px"><b>${L("Mini játékok","Mini games")}</b>${infoS(L("Rövid játékok a várakozáshoz. Belépve XP-t és helyet kapsz a ranglistán.","Short games for waiting around. Sign in to earn XP and a place on the leaderboard."))}</div><div class="mgcards">${G.map(([r,t,n,d,g])=>`<button class="card mgcard" data-go="${r}">${mgThumb(t)}<div><b>${n}</b><span>${d}</span>${g&&hsBest(g)?`<span class="tag">${L("Rekordod:","Your best:")} ${hsBest(g)} ${HSG[g][1]}</span>`:""}</div></button>`).join("")}</div>`;
 }
 function pageMHouse(b){ mgLoadXp(); b.innerHTML='<div id="mgroot"></div><div class="card"><h3>🏆 '+L("Ranglista","Leaderboard")+'</h3><div id="hsb" class="arcade"></div></div>'; mgHouse($("#mgroot")); hsShow("house"); }
 function pageMTower(b){ mgLoadXp(); b.innerHTML='<div id="mgroot"></div><div class="card"><h3>🏆 '+L("Ranglista","Leaderboard")+'</h3><div id="hsb" class="arcade"></div></div>'; mgTower($("#mgroot")); hsShow("tower"); }
