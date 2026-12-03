@@ -749,6 +749,7 @@ let db; try{ db=initializeFirestore(app,{localCache:persistentLocalCache({tabMan
 let user=null, userDoc=null, userLoaded=false, myPart=null, mineReady=false, isAdmin=false, statsPublic=false, mapScope="hu", statsScope="hu", onboardFor=null;
 let elimsReady=false, elims=[], subs=[], rem=null, remLoaded=false, TEAMS=null, teamsLoading=false;
 { try{ const gp=new URLSearchParams(location.search).get("go"); if(["map","game","rules","home"].includes(gp)){ ls.set("route0",gp); const u=new URLSearchParams(location.search); u.delete("go"); history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash); } }catch(e){} }
+{ try{ const xp=new URLSearchParams(location.search).get("xtra"); if(xp&&/^[a-z]{2,14}$/.test(xp)){ ls.set("pendingXtra",xp); const u=new URLSearchParams(location.search); u.delete("xtra"); history.replaceState(null,"",location.pathname+(u.toString()?"?"+u:"")+location.hash); } }catch(e){} }
 let route=ls.get("route0",null)||"home", pageName=null, mapFilter="all", firstAuth=true;
 const AD={loaded:false,loading:false,t:0,parts:[],elims:[],dangers:[],users:[]};
 
@@ -1947,10 +1948,53 @@ function subTabs(b,tabs,cur,set){
   b.querySelectorAll("[data-st]").forEach(x=>x.onclick=()=>{ set(x.dataset.st); });
   return b.querySelector("#sbody");
 }
+
+/* ---------- Üzenőfal: mindenki olvashatja, bejelentkezve lehet írni; olvasás csak megnyitáskor (≈40 doc / 3 perc) ---------- */
+const WALL={t:0,rows:null,words:null};
+const WALL_BASE=["kurva","geci","fasz","picsa","buzi","szar","fos","cigany","kretin","nigger","faggot","fuck","shit","cunt","bitch","asshole","retard","nazi"];
+const wNorm=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/[@]/g,"a").replace(/\$/g,"s");
+const wBad=w=>{ const ws=[...WALL_BASE,...(WALL.words||[])].map(wNorm).filter(Boolean); return wNorm(w).split(/[^a-z]+/).some(t=>t&&ws.some(b=>t===b||(b.length>=5&&t.startsWith(b)))); };
+const wMask=txt=>String(txt||"").split(/(\s+)/).map(p=>/\S/.test(p)&&wBad(p)?"•".repeat(Math.min(p.length,6)):p).join("");
+async function wallLoad(force){
+  if(!force&&WALL.rows&&Date.now()-WALL.t<180e3) return WALL.rows;
+  try{ const f=await getDoc(doc(db,"config","wallfilter")); WALL.words=f.exists()&&Array.isArray(f.data().words)?f.data().words.map(String).slice(0,500):[]; }catch{ WALL.words=WALL.words||[]; }
+  const sn=await getDocs(query(collection(db,"wall"),orderBy("t","desc"),limit(40)));
+  WALL.rows=sn.docs.map(d=>({id:d.id,...d.data()})); WALL.t=Date.now(); return WALL.rows;
+}
+function pageWall(b){
+  b.innerHTML=`<div class="card"><div class="infh"><h3>${L("Üzenőfal","Message wall")}</h3>${infoS(L("Nyilvános fal: bárki olvashatja, belépve lehet írni. Napi legfeljebb 5 üzenet, linkek és csúnya szavak nélkül. A szervezők törölhetnek.","Public wall: anyone can read, signed-in players can write. Up to 5 messages a day, no links or rude words. Organisers can delete."))}</div><div id="wcomp"></div><div id="wl"><button class="btn" id="wopen">${L("Üzenetek betöltése","Load messages")}</button></div></div>
+  <div class="card"><b>${L("Találkozzunk máshol is","Find us elsewhere")}</b><p style="margin:6px 0"><a href="${esc(FB_GAME_URL)}" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.reddit.com/r/Mariahrmageddon/" target="_blank" rel="noopener">Reddit r/Mariahrmageddon</a></p></div><div id="wadm"></div>`;
+  const draw=async(force)=>{
+    const wl=b.querySelector("#wl"); wl.innerHTML=`<p class="mut">${L("Betöltés…","Loading…")}</p>`;
+    let rows; try{ rows=await wallLoad(force); }catch(e){ wl.innerHTML=`<p class="mut">${L("Most nem érhető el a fal.","The wall is not available right now.")}</p>`; return }
+    wl.innerHTML=(rows.length?rows.map(m=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><div class="mut" style="font-size:.85em"><b>${esc(m.nick||"")}</b> · ${m.t?.toMillis?new Date(m.t.toMillis()).toLocaleString(LOC):""}${(isAdmin||(user&&m.uid===user.uid))?` · <a href="#" data-wd="${m.id}">${L("törlés","delete")}</a>`:""}</div><div style="white-space:pre-wrap;word-break:break-word">${esc(wMask(m.text))}</div></div>`).join(""):`<p class="mut">${L("Még nincs üzenet. Légy te az első!","No messages yet. Be the first!")}</p>`)+`<p><button class="btn sm" id="wref">${L("Frissítés","Refresh")}</button></p>`;
+    wl.querySelector("#wref").onclick=()=>draw(true);
+    wl.querySelectorAll("[data-wd]").forEach(a=>a.onclick=async e=>{ e.preventDefault(); if(!confirm(L("Törlöd az üzenetet?","Delete this message?"))) return; try{ await deleteDoc(doc(db,"wall",a.dataset.wd)); draw(true) }catch(er){ alert(msg(er)) } });
+  };
+  b.querySelector("#wopen").onclick=()=>draw(true);
+  const comp=b.querySelector("#wcomp");
+  if(!user) comp.innerHTML=`<p class="mut">${L("Íráshoz lépj be (Profilom).","Sign in to write (My profile).")}</p>`;
+  else{
+    comp.innerHTML=`<textarea id="wt" rows="3" maxlength="280" placeholder="${L("Mit üzensz a többieknek?","What do you want to tell the others?")}"></textarea><button class="pri" id="wsend">${L("Küldés","Send")}</button><div class="err" id="wer"></div>`;
+    comp.querySelector("#wsend").onclick=async()=>{
+      const t=comp.querySelector("#wt").value.trim(), er=comp.querySelector("#wer"); er.textContent="";
+      if(t.length<2) return er.textContent=L("Írj legalább pár betűt.","Write a few letters.");
+      if(/https?:|www\.|\.(com|hu|net|org)\b/i.test(t)) return er.textContent=L("Linket nem lehet küldeni.","Links are not allowed.");
+      if(!WALL.words) await wallLoad(false).catch(()=>{});
+      if(wBad(t)) return er.textContent=L("Kérlek fogalmazz másképp, a fal mindenkié.","Please rephrase, the wall belongs to everyone.");
+      comp.querySelector("#wsend").disabled=true; const day=todayStr().replace(/-/g,""); let ok=false;
+      const nick=(myPart&&myPart.publicProfile===false)?"Rejtőzködő túlélő":(userDoc?.nick||myPart?.nick||"Játékos");
+      for(let n=1;n<=5&&!ok;n++){ try{ await setDoc(doc(db,"wall",user.uid+"_"+day+"_"+n),{uid:user.uid,nick:String(nick).slice(0,30),text:t.slice(0,280),t:serverTimestamp()}); ok=true }catch(e){ if(n===5) er.textContent=L("Mára elérted az 5 üzenetes keretet, vagy most nem sikerült.","You have used today's 5 messages, or it failed just now.") } }
+      comp.querySelector("#wsend").disabled=false; if(ok){ comp.querySelector("#wt").value=""; draw(true) }
+    };
+  }
+  if(isAdmin){ const wa=b.querySelector("#wadm"); wallLoad(false).catch(()=>{}).finally(()=>{ wa.innerHTML=`<div class="card"><details><summary><b>Admin: szűrt szavak</b></summary><p class="mut">Vesszővel elválasztva; az alap lista mellé kerülnek (ékezet- és kisbetű-független, szó eleji egyezés 5+ betűnél).</p><textarea id="wwords" rows="3">${esc((WALL.words||[]).join(", "))}</textarea><button class="btn" id="wws">Mentés</button></details></div>`; wa.querySelector("#wws").onclick=async()=>{ const ws=wa.querySelector("#wwords").value.split(/[,\n]/).map(x=>x.trim()).filter(Boolean).slice(0,500); try{ await setDoc(doc(db,"config","wallfilter"),{words:ws}); WALL.words=ws; wa.querySelector("#wws").textContent="Mentve ✓" }catch(e){ alert(msg(e)) } }; }); }
+}
 function pageNS(b){
   const canStats=isAdmin||statsPublic;
-  const body=subTabs(b,[["n",L("Közlemények","News")+(NEWS.length?" ("+NEWS.length+")":"")],["s",L("Statisztika","Statistics")+(canStats?"":" 🔒")]],nsTab,k=>{ nsTab=k; pageNS(b); if(isAdmin&&k==="s") loadAdminData(); });
-  if(nsTab==="s"){ if(canStats) pageStats(body); else body.innerHTML=`<div class="card"><h3>${L("Statisztika","Statistics")}</h3><p>${L("Az országos statisztika egyelőre zárolt. Amint a szervezők megnyitják, itt láthatod, hányan játszanak, és hol esnek ki a legtöbben.","The national statistics are locked for now. Once the organisers open them, you will see how many people play and where most drop out.")}</p></div>`; }
+  const body=subTabs(b,[["n",L("Közlemények","News")+(NEWS.length?" ("+NEWS.length+")":"")],["s",L("Statisztika","Statistics")+(canStats?"":" 🔒")],["w",L("Üzenőfal","Wall")]],nsTab,k=>{ nsTab=k; pageNS(b); if(isAdmin&&k==="s") loadAdminData(); });
+  if(nsTab==="w") pageWall(body);
+  else if(nsTab==="s"){ if(canStats) pageStats(body); else body.innerHTML=`<div class="card"><h3>${L("Statisztika","Statistics")}</h3><p>${L("Az országos statisztika egyelőre zárolt. Amint a szervezők megnyitják, itt láthatod, hányan játszanak, és hol esnek ki a legtöbben.","The national statistics are locked for now. Once the organisers open them, you will see how many people play and where most drop out.")}</p></div>`; }
   else pageNews(body);
 }
 function pageIA(b){
@@ -2010,7 +2054,7 @@ function xtraCard(k,rows,mine){
     const pan=XTC.open==="twins"&&XTC.song?`<div style="margin-top:6px"><label class="mut">${L("Mikor hallottad:","When did you hear")} ${TWS[XTC.song][0]}?<input type="datetime-local" id="xdt" style="display:block;margin:4px 0"></label><button class="btn danger" data-tw2="${XTC.song}">${L("Mentés","Save")}</button> <button class="btn" data-xc>${L("Mégse","Cancel")}</button></div>`:"";
     ctl=`<div style="margin-top:6px"><div class="mut" style="margin-bottom:2px">${L("Akkor esel ki, ha mindkettőt meghallottad:","You are out when you have heard both:")}</div>${song("A")}${song("B")}${pan}</div>`;
   }
-  return `<div class="card" id="xc-${k}"><div class="row" style="gap:8px"><span class="ico xi">${mic(x.mi,30)}</span><b style="flex:1">${esc(x.name)}${ytBtn(k)}</b>${st===0?`<span class="tag alive">${L("bent vagy","you're in")}</span>`:""}</div><p class="mut" style="margin:4px 0">${L(x.hu,x.en)}</p>${ctl}
+  return `<div class="card" id="xc-${k}"><div class="row" style="gap:8px"><span class="ico xi">${mic(x.mi,30)}</span><b style="flex:1">${esc(x.name)}${ytBtn(k)}</b><button class="btn sm" data-xl="${k}" title="${L("Link másolása","Copy link")}" aria-label="${L("Link másolása","Copy link")}">🔗</button>${st===0?`<span class="tag alive">${L("bent vagy","you're in")}</span>`:""}</div><p class="mut" style="margin:4px 0">${L(x.hu,x.en)}</p>${ctl}
   <div style="margin-top:8px"><div class="mut" style="margin-bottom:4px">${L("Ranglista","Leaderboard")}: ${list.length} ${L("játékos","players")}, ${alive} ${L("még bent","still in")}</div>${top.length?top.map(row).join(""):`<div class="mut">${L("Még senki nem szállt be.","Nobody has joined yet.")}</div>`}${meIdx>=10?`<div class="mut" style="margin:4px 0">…</div>${row(list[meIdx],meIdx)}`:""}</div></div>`;
 }
 const CHI={mariah:"santa",wham:"heartb",feliz:"guitar"};
@@ -2043,6 +2087,7 @@ function pageXtra(b){
     if(mine&&Object.values(mine).some(v=>typeof v==="number"&&v>0)) ls.set("xtraOut"+YEAR,1);
     el.innerHTML=XKEYS.map(k=>xtraCard(k,rows,mine)).join("");
     { const xs=ls.get("xScroll",null); if(xs){ ls.set("xScroll",null); const t=el.querySelector("#xc-"+xs); if(t) setTimeout(()=>{ t.scrollIntoView({block:"center",behavior:"smooth"}); t.classList.add("flash"); },200); } }
+    el.querySelectorAll("[data-xl]").forEach(x=>x.onclick=async()=>{ const u=location.origin+location.pathname+"?xtra="+x.dataset.xl+(LANG==="en"?"&lang=en":""); try{ await navigator.clipboard.writeText(u); x.textContent="✓" }catch{ prompt(L("Másold ki a linket:","Copy the link:"),u) } setTimeout(()=>{x.textContent="🔗"},1500) });
     el.querySelectorAll("[data-xj]").forEach(x=>x.onclick=async()=>{ x.disabled=true; try{ await xtraSave({...(mine||{}),[x.dataset.xj]:0}); if(typeof gainXp==="function") once("xtra_"+x.dataset.xj,5,"Xtra front"); draw(true) }catch(e){ alert(msg(e)); x.disabled=false } });
     el.querySelectorAll("[data-xo]").forEach(x=>x.onclick=()=>{ XTC.open=x.dataset.xo; draw(false) });
     el.querySelectorAll("[data-xc]").forEach(x=>x.onclick=()=>{ XTC.open=null; XTC.song=null; draw(false) });
@@ -3165,6 +3210,7 @@ function drawWave(ctx,w){
 
 /* ---------- indulás ---------- */
 render(); icoize(document.body);
+{ const px=ls.get("pendingXtra",null); if(px){ ls.set("pendingXtra",null); if(XT[px]){ ls.set("xScroll",px); setTimeout(()=>openPage("xtra"),400); } } }
 setInterval(()=>{ if(route==="home") render(); },3600e3);
 if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")){
   addEventListener("load",()=>navigator.serviceWorker.register("sw_v10.js").catch(()=>{}));
