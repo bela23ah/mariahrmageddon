@@ -940,7 +940,7 @@ const bigBtn=(cls,attr,ic,title,detail)=>`<div class="bigw"><button class="bigou
 function bigOutHtml(){
   if(!user||!myPart||!mineReady||!elimsReady||phase()!=="during") return "";
   const open=openFronts(), xin=xtraStillIn();
-  if(!open.length){ if(!myElims().length) return ""; return bigBtn("huntbtn","data-again","hunt",L("Vadász vagyok","I am a hunter"),L("Mindhárom főfrontról kiestél, ezért vadászként játszol tovább: jelöld meg, hol szól a dal (veszélyzóna lesz, a szervezők jóváhagyásával), és XP-t kapsz érte."+(xin.length?" Xtra frontról kiestél? Az Xtra oldalon jelentheted.":""),"You are out of all three main fronts, so you carry on as a hunter: mark where the song plays (it becomes a danger zone once approved by the organisers) and earn XP."+(xin.length?" Out of an Xtra challenge? Report it on the Xtra page.":""))); }
+  if(!open.length){ if(!myElims().length) return ""; return bigBtn("again","data-again","phones",L("Megint hallottam","I heard it again"),L("Mindhárom főfrontról kiestél, ezért vadászként játszol tovább: ha újra hallod a dalt, jelöld meg, hol szól a dal (veszélyzóna lesz, a szervezők jóváhagyásával), és XP-t kapsz érte."+(xin.length?" Xtra frontról kiestél? Az Xtra oldalon jelentheted.":""),"You are out of all three main fronts, so you carry on as a hunter: mark where the song plays (it becomes a danger zone once approved by the organisers) and earn XP."+(xin.length?" Out of an Xtra challenge? Report it on the Xtra page.":""))); }
   return bigBtn("","data-out","skull",L("Sajnos kiestem","I am out, sadly"),(myPart.mode==="diehard"?L("Die Hard: kiválaszthatod, melyik frontokról estél ki.","Die Hard: choose which fronts you are out of."):L("Hagyományos mód: bejelented a(z) "+CH[open[0]].name+" kiesést, utána megnyílik a következő front.","Traditional mode: you report your "+CH[open[0]].name+" elimination, then the next front opens."))+(xin.length?" "+L("Xtra frontról is kiesést jelenthetsz.","You can also report an Xtra elimination."):""));
 }
 document.addEventListener("click",e=>{ if(e.target.closest?.("[data-out]")) outFlow(); if(e.target.closest?.("[data-again]")){ if(user&&myPart) dangerModal(true); } });
@@ -1805,7 +1805,7 @@ async function loadNews(v){
 }
 
 /* ---------- Automatikus verzió-közlemény: az app új verziójánál egyszer felugrik (2 mondat + generált minimalista kép) ---------- */
-const APP_VER="v48";
+const APP_VER="v49";
 const RELEASE={hu:"Új: Vadász mód (menet közben is jelölhetsz helyet), kiesés-csúszka, értesítés a csapattársak kieséséről. Az alsó menü minden oldalon látszik, és a Profilban beállíthatod, hogy lecsukódjon.",en:"New: Hunter mode (you can mark places while still in), an elimination slider, and alerts when a teammate is out. The bottom menu now shows on every page; in your Profile you can set it to collapse."};
 function relArt(seed){
   let x=(+String(seed).replace(/\D/g,"")||1)*2654435761>>>0; const r=()=>{ x=(x*1664525+1013904223)>>>0; return x/4294967296; };
