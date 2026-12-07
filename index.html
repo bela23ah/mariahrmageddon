@@ -347,6 +347,8 @@ html[data-theme=dark] .mlbl{background:rgba(20,36,56,.92);color:var(--txt)}html[
 .thm{width:30px;height:30px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;margin-left:6px;background:none;border:1px solid var(--line);color:var(--txt)}.thm svg{width:16px;height:16px}
 header #brandhome{grid-column:1/3}header .brand>.lsw{grid-area:2/1}header #auth{grid-area:2/2;align-self:center}header .brand>#instbtn{grid-area:3/1;justify-self:start;margin-top:4px}header #outbar{grid-area:4/1/5/3}
 .sld{position:relative;display:inline-block;width:64px;height:30px;border-radius:15px;background:#d9f2e6;flex:none;cursor:grab;touch-action:none;user-select:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}.sld.out{background:#f9d6da}.sld .sx{position:absolute;right:9px;top:0;line-height:30px;font-style:normal;font-weight:800;font-size:.85rem;color:#d7263d;opacity:.18;transition:opacity .2s}.sld .sk{position:absolute;left:2px;top:2px;width:26px;height:26px;border-radius:50%;background:#2a9d6f;color:#fff;font-style:normal;font-weight:800;text-align:center;line-height:26px;box-shadow:0 2px 4px rgba(0,0,0,.3);transition:transform .18s}.sld.out .sk{background:#d7263d;transform:translateX(34px)}.sld.out .sx{opacity:0}.sld.arm .sx{opacity:.8}.sld.arm .sk{transform:translateX(17px)}.sld:hover .sk{transform:translateX(3px) translateY(-1px)}.sld.out:hover .sk{transform:translateX(34px)}.fnote{box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .15s,box-shadow .15s}.fnote:hover,.fnote:focus-visible{transform:translateY(-2px);box-shadow:0 4px 8px rgba(0,0,0,.28)}.tile{transition:transform .15s}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;align-items:start;margin-bottom:14px}.atile{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;overflow:hidden}.atile[open]{grid-column:1/-1}.atile>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;display:flex;align-items:center;gap:10px}.atile>summary::-webkit-details-marker{display:none}.atile>summary .at-t{flex:1}.atile>summary .at-c{font-size:.75rem;font-weight:700;background:var(--soft);border-radius:999px;padding:2px 9px;color:var(--blue)}.atile>summary::after{content:"▾";opacity:.5;transition:transform .15s}.atile[open]>summary::after{transform:rotate(180deg)}.atile>.abody{padding:0 14px 14px}.atile .abody>.card{box-shadow:none;border:0;padding:0;margin:0}.atile .abody>h2{display:none}
+.uf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.uf input,.uf select{flex:1 1 130px;min-width:0;margin:0}.urow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.urow .um{flex:1;min-width:0;overflow-wrap:anywhere}.urow .ur{text-align:right;font-size:.78rem;flex:none}.chip{display:inline-block;font-size:.72rem;background:var(--soft);border-radius:999px;padding:1px 8px;margin:2px 3px 0 0}.chip.g{background:#d9f2e6;color:#1d6b4b}.chip.r{background:#f9d6da;color:#a11d2e}.chip.y{background:#fff1c9;color:#7a5600}
 </style>
 </head>
 <body>
@@ -830,6 +832,7 @@ onAuthStateChanged(auth, async u=>{
   if(u){
     try{
       const s=await getDoc(doc(db,"users",u.uid)); userDoc=s.exists()?s.data():null; if(userDoc&&!userDoc.email&&u.email) updateDoc(doc(db,"users",u.uid),{email:u.email.toLowerCase()}).then(()=>{userDoc.email=u.email.toLowerCase()}).catch(()=>{});
+      if(!userDoc&&u.email){ try{ const k="startSent_"+u.uid; if(!ls.get(k,false)){ await setDoc(doc(db,"starts",u.uid),{email:u.email.toLowerCase(),createdAt:serverTimestamp(),lastSeen:serverTimestamp()}); ls.set(k,true); } else if(Date.now()-(ls.get("lastSeenAt",0)||0)>6*3600e3){ ls.set("lastSeenAt",Date.now()); await updateDoc(doc(db,"starts",u.uid),{lastSeen:serverTimestamp()}); } }catch(e){} }
       isAdmin=(await getDoc(doc(db,"admins",u.uid))).exists();
       if(userDoc&&Date.now()-(ls.get("lastSeenAt",0)||0)>6*3600e3){ ls.set("lastSeenAt",Date.now()); updateDoc(doc(db,"users",u.uid),{lastSeen:serverTimestamp()}).catch(()=>{}); }
     }catch(e){console.error(e)}
@@ -876,6 +879,7 @@ async function loadAdminData(force){
     AD.dangers=c.docs.map(x=>({id:x.id,...x.data()})); AD.users=d.docs.map(x=>({id:x.id,...x.data()})); AD.safes=e2.docs.map(x=>({id:x.id,...x.data()}));
     try{ const mm=await getDocs(query(collection(db,"messages"),orderBy("at","desc"),limit(50))); AD.msgs=mm.docs.map(x=>({id:x.id,...x.data()})); }catch(e){ AD.msgs=AD.msgs||[]; console.warn("messages",e.code||e) }
     try{ const tt=await getDocs(collection(db,"teams")); AD.teams=tt.docs.map(x=>({id:x.id,...x.data()})).filter(t=>t.year===YEAR); }catch(e){ AD.teams=AD.teams||[]; console.warn("teams",e.code||e) }
+    try{ const st=await getDocs(collection(db,"starts")); AD.starts=st.docs.map(x=>({id:x.id,...x.data()})); }catch(e){ AD.starts=AD.starts||[]; console.warn("starts",e.code||e) }
     AD.loaded=true; AD.t=Date.now();
   }catch(e){console.error(e)}
   AD.loading=false;
@@ -1663,12 +1667,52 @@ function userTier(p,uid){
   return TIERS[Math.min(4,Math.floor(Math.max(0,(en-st)/DAY)/5))][0];
 }
 function pinNamesOf(st){ const sv=XPV.st; XPV.st={ev:{},days:[],gifts:[],gd:{},hats:[],candles:[],gx:{},inv:0,bs:0,...(st||{})}; const r=PINS.filter(p=>p[4]()).map(p=>p[1]); XPV.st=sv; return r; }
-function adminUsersHtml(q){
-  const ql=(q||"").toLowerCase();
-  const rows=AD.users.map(u=>{ const p=AD.parts.find(x=>x.uid===u.id), xp=AD.xps?.[u.id];
-    return {id:u.id,key:u.nickKey||"",joined:!!p,seen:u.lastSeen?.toDate?.(),made:u.createdAt?.toDate?.(),nick:u.nick||"",email:u.email||"",city:p?.home||"",mode:p?(p.mode==="diehard"?"Die Hard":"Hagyományos"):"nem csatlakozott",canSw:!!p&&!AD.elims.some(e=>e.uid===u.id),xp:xp?.xp||0,tier:p?userTier(p,u.id):"–",pins:pinNamesOf(xp?.st)}; })
-   .filter(r=>!ql||(r.nick+" "+r.email+" "+r.city).toLowerCase().includes(ql)).sort((a,b)=>b.xp-a.xp).slice(0,300);
-  return `<table class="ulist"><thead><tr><th>Név / e-mail</th><th>Város</th><th>Mód</th><th>XP</th><th>Jelvény · kitűzők</th><th>Utoljára · fiók</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.nick)}</b><br>${esc(r.email||"–")}</td><td>${esc(r.city||"–")}</td><td>${r.mode}${r.canSw?`<br><button class="sm" data-sw-mode="${esc(r.id)}">${r.mode==="Die Hard"?"→ Hagyományos":"→ Die Hard"}</button>`:""}</td><td>${r.xp}<br><span class="mut">${LEVELS[lvlOf(r.xp)][1]}</span></td><td>${esc(r.tier)}${r.pins.length?"<br>"+r.pins.map(esc).join(", "):""}</td><td>${r.seen?r.seen.toLocaleString(LOC,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"nem ismert"}<br><span class="mut">${r.made?"fiók: "+r.made.toLocaleDateString(LOC):"–"}</span>${r.joined?"":`<br><button class="sm warn" data-del-user="${esc(r.id)}" data-key="${esc(r.key)}">Törlés</button>`}</td></tr>`).join("")||"<tr><td colspan=6>Nincs találat.</td></tr>"}</tbody></table>`;
+const UF={q:"",st:"all",mode:"all",ctry:"all",tier:"all",sort:"xp",n:25};
+const UNF={days:0,onlyNew:true};
+function userRows(){
+  return AD.users.map(u=>{ const p=AD.parts.find(x=>x.uid===u.id), xp=AD.xps?.[u.id], out=!!p&&AD.elims.some(e=>e.uid===u.id&&(p.mode==="diehard"?false:e.challenge==="mariah"));
+    return {id:u.id,key:u.nickKey||"",joined:!!p,seen:u.lastSeen?.toDate?.(),made:u.createdAt?.toDate?.(),nick:u.nick||"",email:u.email||"",city:p?.home||"",ctry:p?(p.country||"HU"):"",mode:p?(p.mode==="diehard"?"Die Hard":"Hagyományos"):"nem csatlakozott",canSw:!!p&&!AD.elims.some(e=>e.uid===u.id),dead:!!p&&AD.elims.some(e=>e.uid===u.id),xp:xp?.xp||0,tier:p?userTier(p,u.id):"–",pins:pinNamesOf(xp?.st)}; });
+}
+function adminUsersPanel(){
+  const rows=userRows(), cs=[...new Set(rows.map(r=>r.ctry).filter(Boolean))].sort();
+  return `<div class="uf"><input id="uq" placeholder="Keresés: név, e-mail, város" value="${esc(UF.q)}">
+  <select id="uf-st"><option value="all">Mind</option><option value="joined" ${UF.st==="joined"?"selected":""}>Csatlakozott</option><option value="half" ${UF.st==="half"?"selected":""}>Nem csatlakozott</option><option value="alive" ${UF.st==="alive"?"selected":""}>Még bent van</option><option value="dead" ${UF.st==="dead"?"selected":""}>Kiesett</option></select>
+  <select id="uf-mode"><option value="all">Minden mód</option><option value="Hagyományos" ${UF.mode==="Hagyományos"?"selected":""}>Hagyományos</option><option value="Die Hard" ${UF.mode==="Die Hard"?"selected":""}>Die Hard</option></select>
+  <select id="uf-ctry"><option value="all">Minden ország</option>${cs.map(c=>`<option value="${c}" ${UF.ctry===c?"selected":""}>${esc(cname(c))}</option>`).join("")}</select>
+  <select id="uf-tier"><option value="all">Minden szint</option>${TIERS.map(t=>`<option ${UF.tier===t[0]?"selected":""}>${t[0]}</option>`).join("")}</select>
+  <select id="uf-sort"><option value="xp">Rendezés: XP</option><option value="seen" ${UF.sort==="seen"?"selected":""}>Utoljára aktív</option><option value="made" ${UF.sort==="made"?"selected":""}>Újabb fiókok elöl</option><option value="nick" ${UF.sort==="nick"?"selected":""}>Név (ABC)</option></select></div>
+  <div id="utab">${adminUsersHtml()}</div>`;
+}
+function adminUsersHtml(){
+  const ql=UF.q.toLowerCase(), D=t=>t?t.toLocaleString(LOC,{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}):"nem ismert";
+  let rows=userRows().filter(r=>(!ql||(r.nick+" "+r.email+" "+r.city).toLowerCase().includes(ql))
+    &&(UF.st==="all"||(UF.st==="joined"&&r.joined)||(UF.st==="half"&&!r.joined)||(UF.st==="alive"&&r.joined&&!r.dead)||(UF.st==="dead"&&r.dead))
+    &&(UF.mode==="all"||r.mode===UF.mode)&&(UF.ctry==="all"||r.ctry===UF.ctry)&&(UF.tier==="all"||r.tier===UF.tier));
+  const cmp={xp:(a,b)=>b.xp-a.xp,seen:(a,b)=>(b.seen||0)-(a.seen||0),made:(a,b)=>(b.made||0)-(a.made||0),nick:(a,b)=>a.nick.localeCompare(b.nick,"hu")}[UF.sort];
+  rows.sort(cmp); const tot=rows.length; rows=rows.slice(0,UF.n);
+  return `<div class="mut" style="margin:0 0 4px">${tot} találat${tot>rows.length?` · ${rows.length} látszik`:""}</div>`+(rows.map(r=>`<div class="urow"><div class="um"><b>${esc(r.nick||"–")}</b> <span class="mut">${esc(r.email||"–")}</span><br>
+    ${r.joined?`<span class="chip ${r.dead?"r":"g"}">${r.dead?"kiesett":"bent van"}</span><span class="chip">${r.mode}</span>${r.city?`<span class="chip">${esc(r.city)}${r.ctry&&r.ctry!=="HU"?", "+esc(cname(r.ctry)):""}</span>`:""}<span class="chip">${esc(r.tier)}</span><span class="chip y">${r.xp} XP · ${LEVELS[lvlOf(r.xp)][1]}</span>`:`<span class="chip y">nem csatlakozott</span>`}${r.pins.length?`<br><span class="mut" style="font-size:.74rem">${r.pins.map(esc).join(", ")}</span>`:""}</div>
+    <div class="ur">${D(r.seen)}<br><span class="mut">${r.made?"fiók: "+r.made.toLocaleDateString(LOC):"–"}</span>${r.canSw?`<br><button class="sm" data-sw-mode="${esc(r.id)}">${r.mode==="Die Hard"?"→ Hagyományos":"→ Die Hard"}</button>`:""}${r.joined?"":`<br><button class="sm warn" data-del-user="${esc(r.id)}" data-key="${esc(r.key)}">Törlés</button>`}</div></div>`).join("")||`<p class="mut">Nincs találat.</p>`)
+    +(tot>rows.length?`<button class="sm wide" id="umore" style="margin-top:8px">Továbbiak (+25)</button>`:"");
+}
+function unfinishedList(){
+  const pu=new Set(AD.parts.map(p=>p.uid)), uu=new Set(AD.users.map(u=>u.id)), seen=new Set(), out=[];
+  const add=(id,email,nick,kind,t)=>{ email=(email||"").toLowerCase(); if(!email||seen.has(email)) return; seen.add(email); out.push({id,email,nick,kind,t}); };
+  AD.users.forEach(u=>{ if(!pu.has(u.id)) add(u.id,u.email,u.nick||"",`Van fiók, de nincs ${YEAR}-es részvétel`,(u.lastSeen||u.createdAt)?.toDate?.().getTime()||0); });
+  (AD.starts||[]).forEach(x=>{ if(!uu.has(x.id)&&!pu.has(x.id)) add(x.id,x.email,"","Belépett, de nem adott becenevet",(x.lastSeen||x.createdAt)?.toDate?.().getTime()||0); });
+  return out.sort((a,b)=>b.t-a.t);
+}
+function unfinishedHtml(){
+  const nud=ls.get("nudged",{}), all=unfinishedList();
+  const list=all.filter(r=>(!UNF.days||(Date.now()-r.t)<=UNF.days*864e5)&&(!UNF.onlyNew||!nud[r.email]));
+  const D=t=>t?new Date(t).toLocaleDateString(LOC,{month:"numeric",day:"numeric"}):"–";
+  return `<p class="mut" style="margin:0 0 8px">Itt azok az e-mail-címek vannak, akik beléptek, de nem fejezték be a profilt. A régebbi, becenév nélküli belépések a Firebase Authenticationben vannak; az új belépéseket ettől a verziótól az app is rögzíti. Lekérdezés: ${stamp(AD.t)}.</p>
+  <div class="uf"><select id="unf-days"><option value="0">Bármikor</option>${[1,3,7,14,30].map(d=>`<option value="${d}" ${UNF.days===d?"selected":""}>Utolsó ${d} nap</option>`).join("")}</select>
+  <label class="chk" style="flex:1 1 180px"><input type="checkbox" id="unf-new" ${UNF.onlyNew?"checked":""}> <span>Csak akit még nem kerestem</span></label>
+  <button class="sm" id="unf-refresh">🔄 Lekérdezés most</button></div>
+  <div class="mut" style="margin:0 0 4px"><b>${list.length}</b> cím (összesen ${all.length}, ebből már megkeresett: ${all.filter(r=>nud[r.email]).length})</div>
+  ${list.map(r=>`<div class="urow"><div class="um"><b>${esc(r.email)}</b>${r.nick?` <span class="mut">(${esc(r.nick)})</span>`:""}<br><span class="chip">${esc(r.kind)}</span>${nud[r.email]?`<span class="chip g">megkeresve ${D(nud[r.email])}</span>`:""}</div><div class="ur">${D(r.t)}</div></div>`).join("")||`<p class="mut">Nincs ilyen cím.</p>`}
+  ${list.length?`<label style="margin-top:8px">Másolható lista (Másolatot kapók / Bcc)</label><textarea id="unf-tx" rows="3" readonly>${esc(list.map(r=>r.email).join(", "))}</textarea><div class="row" style="gap:8px;margin-top:6px"><button class="pri sm" id="unf-copy">📋 E-mailek másolása</button><button class="sm" id="unf-mark">✔ Megjelölöm: megkerestem őket</button></div>`:""}`;
 }
 function adminCheck(){
   const uids=new Set(AD.users.map(u=>u.id)), pu=new Set(AD.parts.map(p=>p.uid));
@@ -1709,13 +1753,25 @@ function adminUsersBind(b){
   b.addEventListener("click",async e=>{ const sw=e.target.closest("[data-sw-mode]"); if(!sw) return;
     const p=AD.parts.find(x=>x.uid===sw.dataset.swMode); if(!p) return; const dh=p.mode==="diehard";
     if(!confirm(`Átállítod a játékmódot: ${p.nick||"?"} → ${dh?"Hagyományos":"Die Hard"}?`)) return;
-    try{ await updateDoc(doc(db,"participations",p.id),dh?{mode:"classic",challenges:["mariah"]}:{mode:"diehard",challenges:KEYS}); await loadAdminData(true); if($("#utab")) $("#utab").innerHTML=adminUsersHtml($("#uq")?.value||""); }catch(err){ alert(msg(err)) } });
+    try{ await updateDoc(doc(db,"participations",p.id),dh?{mode:"classic",challenges:["mariah"]}:{mode:"diehard",challenges:KEYS}); await loadAdminData(true); if($("#utab")) $("#utab").innerHTML=adminUsersHtml(); }catch(err){ alert(msg(err)) } });
   b.addEventListener("click",async e=>{ const d=e.target.closest("[data-del-user]"); if(!d) return;
     const u=AD.users.find(x=>x.id===d.dataset.delUser); if(!u) return;
     if(!confirm(`Törlöd a fiókadatot: ${u.nick||"?"} (${u.email||"nincs e-mail"})? A becenév felszabadul. A bejelentkezési fiók a Firebase Authenticationben marad.`)) return;
     await delUsers([{id:u.id,key:u.nickKey,nick:u.nick}]); });
   $("#ck-half")?.addEventListener("click",async()=>{ const c=adminCheck(); if(!confirm(`Törlöd mind a ${c.noPart.length} félkész (nem csatlakozott) fiókadatot?`)) return; await delUsers(c.noPart.map(u=>({id:u.id,key:u.nickKey,nick:u.nick}))); });
-  $("#uq")?.addEventListener("input",e=>{ $("#utab").innerHTML=adminUsersHtml(e.target.value); });
+  const redraw=()=>{ if($("#utab")) $("#utab").innerHTML=adminUsersHtml(); };
+  $("#uq")?.addEventListener("input",e=>{ UF.q=e.target.value; UF.n=25; redraw(); });
+  [["uf-st","st"],["uf-mode","mode"],["uf-ctry","ctry"],["uf-tier","tier"],["uf-sort","sort"]].forEach(([id,k])=>$("#"+id)?.addEventListener("change",e=>{ UF[k]=e.target.value; UF.n=25; redraw(); }));
+  b.addEventListener("click",e=>{ if(e.target.closest("#umore")){ UF.n+=25; redraw(); } });
+  const unf=()=>{ if($("#unfbody")){ $("#unfbody").innerHTML=unfinishedHtml(); unfBind(); } };
+  const unfBind=()=>{
+    $("#unf-days")?.addEventListener("change",e=>{ UNF.days=+e.target.value; unf(); });
+    $("#unf-new")?.addEventListener("change",e=>{ UNF.onlyNew=e.target.checked; unf(); });
+    $("#unf-refresh")?.addEventListener("click",async()=>{ await loadAdminData(true); unf(); });
+    $("#unf-copy")?.addEventListener("click",async()=>{ const t=$("#unf-tx"); try{ await navigator.clipboard.writeText(t.value); $("#unf-copy").textContent="Másolva ✓" }catch{ t.select(); document.execCommand?.("copy"); } });
+    $("#unf-mark")?.addEventListener("click",()=>{ const n=ls.get("nudged",{}), now=Date.now(); ($("#unf-tx").value.split(", ")).forEach(m=>n[m]=now); ls.set("nudged",n); unf(); });
+  };
+  unfBind();
   $("#ck-pub")?.addEventListener("click",async e=>{ e.target.disabled=true; try{ await loadAdminData(true); await publishSnapshots(); await loadCollective(); }catch(er){ alert(msg(er)) } });
   $("#ck-orph")?.addEventListener("click",async()=>{ if(!confirm("Törlöd az árva kiesés-bejelentéseket?")) return; for(const e of adminCheck().orphE){ try{ await deleteDoc(doc(db,"eliminations",e.id)) }catch(er){ console.warn(er) } } await loadAdminData(true); });
 }
@@ -2370,18 +2426,28 @@ function pageStats(b){
   cachedDoc("statsSnapshot",10*60e3).then(S=>{ if(pageName!=="stats") return; const el=$("#pbody"); if(el) el.innerHTML=S&&S.year===YEAR?statsHtml(S,false):`<div class="card">Még nincs közzétett statisztika.</div>`; });
 }
 const csvCell = x => { let t=String(x??""); if(/^[=+\-@]/.test(t)) t="'"+t; return `"${t.replace(/"/g,'""')}"`; };
+function foldAdmin(h){
+  const o=ls.get("admOpen",{}), IC=[["Statisztika nyilv","📊"],["hatóköre","🌍"],["Adatok és köz","📤"],["Adatellen","🧹"],["Befejezetlen","✉️"],["Játékosok","👥"],["Üzenetek","💬"],["Adventi","🎁"],["Közlemények","📢"],["Kerülendő","⚠️"],["Biztonságos","🛡️"],["Kiesések","💀"]];
+  const tile=(t,body,cnt)=>{ const k=t.replace(/\s*\(\d+\)\s*$/,""); const ic=(IC.find(x=>t.toLowerCase().includes(x[0].toLowerCase()))||["","▫️"])[1]; return `<details class="atile" data-k="${esc(k)}" ${o[k]?"open":""}><summary><span>${ic}</span><span class="at-t">${esc(k)}</span>${cnt!=null?`<span class="at-c">${cnt}</span>`:""}</summary><div class="abody">${body}</div></details>`; };
+  const parts=h.split("<h2>"), head=parts.shift(); const T=["Statisztika nyilvánossága","Térkép és statisztika hatóköre","Adatok és közzététel","Adatellenőrzés"];
+  const hc=head.split(/(?=<div class="card")/).filter(x=>x.trim());
+  let out=hc.map((c,i)=>tile(T[i]||"Beállítások",c)).join("");
+  out+=parts.map(p=>{ const e=p.indexOf("</h2>"), t=p.slice(0,e), m=t.match(/^(.*?)\s*\((\d+)\)\s*$/); return tile(t,p.slice(e+5),m?m[2]:null); }).join("");
+  return `<div class="agrid">${out}</div>`;
+}
 function pageAdmin(b){
   if(!isAdmin){b.innerHTML=`<div class="card">Nincs admin jogosultságod.</div>`;return}
   if(!AD.loaded){b.innerHTML="<p class='mut'>Betöltés…</p>";loadAdminData();return}
   const pend=AD.dangers.filter(d=>!d.approved), ok=AD.dangers.filter(d=>d.approved);
-  b.innerHTML=`<div class="card"><label class="chk"><input type="checkbox" id="pub" ${statsPublic?"checked":""}> <b>Statisztika nyilvános (bejelentkezett játékosoknak)</b></label><p class="mut" style="margin:0">A térkép mindenkinek látszik. A statisztika csak akkor, ha ezt bekapcsolod – és csak összesített számokat mutat.</p></div>
+  b.innerHTML=foldAdmin(`<div class="card"><label class="chk"><input type="checkbox" id="pub" ${statsPublic?"checked":""}> <b>Statisztika nyilvános (bejelentkezett játékosoknak)</b></label><p class="mut" style="margin:0">A térkép mindenkinek látszik. A statisztika csak akkor, ha ezt bekapcsolod – és csak összesített számokat mutat.</p></div>
   <div class="card"><h3>🌍 Térkép és statisztika hatóköre</h3><div class="row" style="gap:8px"><label style="flex:1">Térkép<select id="msc"><option value="hu" ${mapScope!=="world"?"selected":""}>Csak Magyarország</option><option value="world" ${mapScope==="world"?"selected":""}>Világtérkép</option></select></label><label style="flex:1">Statisztika<select id="ssc"><option value="hu" ${statsScope!=="world"?"selected":""}>Csak magyar</option><option value="world" ${statsScope==="world"?"selected":""}>Világszintű (+ országok versenye)</option></select></label></div><p class="mut" style="margin:6px 0 0">Mentés után kattints a „Térkép és statisztika közzététele” gombra, hogy a játékosok is lássák.</p><div class="mut" id="scmsg"></div></div>
   <div class="card"><label>Év</label><select id="yr">${YEARS.map(y=>`<option ${y===YEAR?"selected":""}>${y}</option>`).join("")}</select>
    <div class="mut">Játékosok: ${AD.parts.length} · Kiesések: ${AD.elims.length} · Kerülendő helyek: ${AD.dangers.length} (várakozik: ${pend.length})<br>Adatok betöltve: ${stamp(AD.t)}</div>
    <div class="row" style="margin-top:10px;gap:8px"><button id="refr">🔄 Adatok frissítése</button><button id="pubsnap" class="pri">📤 Térkép és statisztika közzététele</button><button id="csv">📊 CSV-export</button></div>
    <p class="mut" style="margin:8px 0 0">A közzététel automatikusan is megtörténik 5 percenként, amíg te nyitva tartod az appot (és megnyitáskor, ha 5 percnél régebbi). Így a játékosok 1–2 olvasással látják az adatokat.</p></div>
   ${adminCheckHtml()}
-  <h2>Játékosok (${AD.users.length})</h2><div class="card"><input id="uq" placeholder="Keresés: név, e-mail, város"><div class="uwrap" id="utab">${adminUsersHtml("")}</div></div>
+  <h2>Befejezetlen profilok (${unfinishedList().length})</h2><div class="card" id="unfbody">${unfinishedHtml()}</div>
+  <h2>Játékosok (${AD.users.length})</h2><div class="card">${adminUsersPanel()}</div>
   ${msgAdminHtml()}
   ${doorsAdminHtml()}
   ${newsAdminHtml()}
@@ -2389,7 +2455,9 @@ function pageAdmin(b){
   <h2>Biztonságos helyek – jóváhagyásra vár (${(AD.safes||[]).filter(z=>!z.approved).length})</h2><div class="card feed">${(AD.safes||[]).filter(z=>!z.approved).map(szRow).join("")||"<span class='mut'>Nincs várakozó jelentkezés.</span>"}</div>
   <h2>Jóváhagyott biztonságos helyek (${(AD.safes||[]).filter(z=>z.approved).length})</h2><div class="card feed">${(AD.safes||[]).filter(z=>z.approved).map(szRow).join("")||"<span class='mut'>Nincs adat.</span>"}</div>
   <h2>Jóváhagyott kerülendő helyek (${ok.length})</h2><div class="card feed">${ok.length?ok.map(d=>dzRow(d,false)).join(""):"<span class='mut'>Nincs adat.</span>"}</div>
-  <h2>Kiesések moderálása (${AD.elims.length})</h2><div class="card feed">${AD.elims.length?[...AD.elims].sort((a,c)=>(c.occurredAt?.seconds||0)-(a.occurredAt?.seconds||0)).slice(0,100).map(e=>`<div class="row"><div><b>${esc(nameOf(e.uid))}</b> · ${CH[e.challenge]?.short} · ${esc(e.settlement)} (${esc(e.circumstance)}) – ${fmt(e.occurredAt)}</div><button class="sm" data-del-elim="${e.id}">Törlés</button></div>`).join(""):"<span class='mut'>Nincs adat.</span>"}</div>`;
+  <h2>Kiesések moderálása (${AD.elims.length})</h2><div class="card feed">${AD.elims.length?[...AD.elims].sort((a,c)=>(c.occurredAt?.seconds||0)-(a.occurredAt?.seconds||0)).slice(0,100).map(e=>`<div class="row"><div><b>${esc(nameOf(e.uid))}</b> · ${CH[e.challenge]?.short} · ${esc(e.settlement)} (${esc(e.circumstance)}) – ${fmt(e.occurredAt)}</div><button class="sm" data-del-elim="${e.id}">Törlés</button></div>`).join(""):"<span class='mut'>Nincs adat.</span>"}</div>`);
+  b.addEventListener("toggle",e=>{ const d=e.target; if(d.classList?.contains("atile")){ const o=ls.get("admOpen",{}); o[d.dataset.k]=d.open; ls.set("admOpen",o); } },true);
+
   const scSave=async()=>{ try{ const m=$("#msc").value,st=$("#ssc").value; await setDoc(doc(db,"config","public"),{mapScope:m,statsScope:st},{merge:true}); mapScope=m; statsScope=st; ls.set("snap_public"+YEAR,null); $("#scmsg").textContent="Mentve ✓"; }catch(e){ $("#scmsg").textContent=msg(e) } };
   $("#msc").onchange=scSave; $("#ssc").onchange=scSave;
   $("#pub").onchange=async ev=>{try{await setDoc(doc(db,"config","public"),{statsPublic:ev.target.checked},{merge:true});statsPublic=ev.target.checked;ls.set("snap_public"+YEAR,null)}catch(e){alert(msg(e));ev.target.checked=!ev.target.checked}};
