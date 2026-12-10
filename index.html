@@ -1807,7 +1807,7 @@ async function loadNews(v){
 }
 
 /* ---------- Automatikus verzió-közlemény: az app új verziójánál egyszer felugrik (2 mondat + generált minimalista kép) ---------- */
-const APP_VER="v53";
+const APP_VER="v54";
 const RELEASE={hu:"Új: a kezdőlapi Össznépi cél csempe a Versenyekhez visz, a bingókártya megosztott képén ott az eredeti készítő linkje, és megérkezett a Geddonista szócikk a szótárban.",en:"New: the National goal tile on the home page takes you to Contests, shared bingo cards now credit the original creator, and the dictionary gains the Geddonist entry."};
 function relArt(seed){
   let x=(+String(seed).replace(/\D/g,"")||1)*2654435761>>>0; const r=()=>{ x=(x*1664525+1013904223)>>>0; return x/4294967296; };
@@ -2156,7 +2156,8 @@ async function xtraSave(f){
   const ref=doc(db,"games",String(YEAR),"xtra",user.uid);
   let srv={}; try{ const sn=await getDoc(ref); if(sn.exists()) srv=sn.data().f||{}; }catch(e){}
   f={...srv,...f}; // a szerveren lévő állapotot sosem dobjuk el (a szabályok sem engedik), így elavult helyi állapot sem okoz elutasítást
-  await setDoc(ref,{nick,f,t:serverTimestamp()}); XTC.me=f;
+  try{ await setDoc(ref,{nick,f,t:serverTimestamp()}); }catch(e){ console.error("xtraSave",{nick,f,srv,uid:user.uid},e); e.xdiag="[xtra-mentés] "+(e.code||"")+" | nick="+nick+" ("+String(nick).length+") | f="+JSON.stringify(f)+" | szerveren="+JSON.stringify(srv); throw e }
+  XTC.me=f;
   XTC.rows=null; XTC.t=0;
 }
 function xtraRank(rows,k){
@@ -2274,7 +2275,7 @@ function pageXtra(b){
     if(mine&&Object.values(mine).some(v=>typeof v==="number"&&v>0)) ls.set("xtraOut"+YEAR,1);
     el.innerHTML=xlist(rows,mine); xScrollGo(el); el.querySelector("details.more")?.addEventListener("toggle",e=>{ XTC.more=e.target.open });
     el.querySelectorAll("[data-xl]").forEach(x=>x.onclick=async()=>{ const u=location.origin+location.pathname+"?xtra="+x.dataset.xl+(LANG==="en"?"&lang=en":""); try{ await navigator.clipboard.writeText(u); x.textContent="✓" }catch{ prompt(L("Másold ki a linket:","Copy the link:"),u) } setTimeout(()=>{x.textContent="🔗"},1500) });
-    el.querySelectorAll("[data-xj]").forEach(x=>x.onclick=async()=>{ x.disabled=true; try{ await xtraSave({...(mine||{}),[x.dataset.xj]:0}); if(typeof gainXp==="function") once("xtra_"+x.dataset.xj,5,"Xtra front"); draw(true) }catch(e){ alert(msg(e)); x.disabled=false } });
+    el.querySelectorAll("[data-xj]").forEach(x=>x.onclick=async()=>{ x.disabled=true; try{ await xtraSave({...(mine||{}),[x.dataset.xj]:0}); if(typeof gainXp==="function") once("xtra_"+x.dataset.xj,5,"Xtra front"); draw(true) }catch(e){ alert(msg(e)+(e&&e.xdiag?"\n\n"+e.xdiag:"\n\n[xtra-csatlakozás] "+(e&&e.code||e&&e.message||""))); x.disabled=false } });
     el.querySelectorAll("[data-xo]").forEach(x=>x.onclick=()=>{ XTC.open=x.dataset.xo; draw(false) });
     el.querySelectorAll("[data-xc]").forEach(x=>x.onclick=()=>{ XTC.open=null; XTC.song=null; draw(false) });
     el.querySelectorAll("[data-tw]").forEach(x=>x.onclick=()=>{ XTC.open="twins"; XTC.song=x.dataset.tw; draw(false) });
